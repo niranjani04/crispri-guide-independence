@@ -21,7 +21,8 @@ __pycache__/
 /results/runs/*.superseded.*
 
 # Result files above 50 MB - regenerable, see README "What is deliberately not here"
-/results/responses/fullspace/
+# (only the 5.3 GB matrix itself - the logs and index files beside it are kept)
+/results/responses/fullspace/*.f32
 /results/responses/altsets/*/programme_sums_own_crispri.csv.gz
 
 # Partial downloads and OS cruft

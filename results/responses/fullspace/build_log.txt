@@ -1,0 +1,10 @@
+cells=111899 genes_retained=11803
+cell order and pool assignment reproduce results/responses/export/cells_crispri.csv.gz
+  wrote cells 1-4000
+  wrote cells 20001-24000
+  wrote cells 40001-44000
+  wrote cells 60001-64000
+  wrote cells 80001-84000
+  wrote cells 100001-104000
+wrote results/responses/fullspace/expr_crispri.f32 (5.3 GB)
+FULL_MATRIX_OK crispri
