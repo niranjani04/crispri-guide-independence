@@ -1,0 +1,5 @@
+20,729 cells · 21 four-guide targets · 1 programme spaces
+[HALLMARK] 21 targets · 50 programmes kept of 50
+wrote results/responses/agreement_papalexi.csv: 21 rows
+HALLMARK reproduction vs results/responses/guide_agreement_60_60.csv: max|E diff| = nan over 21 targets
+AGREEMENT_ALTSETS_OK

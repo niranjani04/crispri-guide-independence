@@ -1,0 +1,88 @@
+{
+ "n_pairs_total": 452,
+ "n_pairs_crispri": 210,
+ "n_pairs_crisprko": 242,
+ "targets_crispri": 19,
+ "targets_crisprko": 23,
+ "skipped_crispri": [
+  [
+   "AKT2",
+   "guides with <120 cells: AKT2_CGGCGGCGACGCCTCCTCCG"
+  ],
+  [
+   "CNIH4",
+   "guides with <120 cells: CNIH4_GCGACGGAGGAGGAGGATGG"
+  ],
+  [
+   "DCAF13",
+   "only one guide observed - no within-target pair"
+  ],
+  [
+   "NAMPT",
+   "only one guide observed - no within-target pair"
+  ],
+  [
+   "OGFOD1",
+   "guides with <120 cells: OGFOD1_GATGAATGGGAAGCGGCCAG;OGFOD1_GTGCCTTGGGAAGAGATGAA"
+  ],
+  [
+   "RPL9",
+   "guides with <120 cells: RPL9_GAATCTGAAACCATCTGCTC"
+  ]
+ ],
+ "skipped_crisprko": [
+  [
+   "RPL9",
+   "only one guide observed - no within-target pair"
+  ]
+ ],
+ "rng_reproduction_crispri": {
+  "n_guides_checked": 64,
+  "max_abs_other_diff": 4.957245446357561e-06,
+  "max_abs_same_diff": 4.7785321177773454e-06
+ },
+ "rng_reproduction_crisprko": {
+  "n_guides_checked": 72,
+  "max_abs_other_diff": 4.4751598959891226e-06,
+  "max_abs_same_diff": 4.577195600985462e-06
+ },
+ "seed": 20260930,
+ "n_resamples": 100,
+ "budget": 60,
+ "candidate_batch_columns": [
+  {
+   "section": "candidate_columns",
+   "column": "orig.ident",
+   "n_levels": 1,
+   "levels": "K562_Day14_CRISPRi",
+   "n_guides": 95,
+   "guides_in_exactly_one_level": 95,
+   "confounded_with_guide_identity": false,
+   "usable_for_stratification": false,
+   "reason": "only one level - carries no batch information, every cell is in the same stratum so stratification is the pooled estimate"
+  },
+  {
+   "section": "candidate_columns",
+   "column": "modality",
+   "n_levels": 3,
+   "levels": "Both|CRISPRi|CRISPRko",
+   "n_guides": 95,
+   "guides_in_exactly_one_level": 95,
+   "confounded_with_guide_identity": true,
+   "usable_for_stratification": false,
+   "reason": "every guide occupies exactly one level - guide identity and this column are confounded BY CONSTRUCTION, so a within-level guide contrast is uncomputable, not null"
+  },
+  {
+   "section": "candidate_columns",
+   "column": "barcode_suffix",
+   "n_levels": 1,
+   "levels": "<none>",
+   "n_guides": 95,
+   "guides_in_exactly_one_level": 95,
+   "confounded_with_guide_identity": false,
+   "usable_for_stratification": false,
+   "reason": "only one level - carries no batch information, every cell is in the same stratum so stratification is the pooled estimate"
+  }
+ ],
+ "n_guide_labels_composition": 95
+}

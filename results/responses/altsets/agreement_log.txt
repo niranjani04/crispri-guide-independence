@@ -1,0 +1,9 @@
+111,899 cells · 16 four-guide targets · 5 programme spaces
+[HALLMARK] 16 targets · 50 programmes kept of 50
+[REACTOME] 16 targets · 250 programmes kept of 250
+[GOBP] 16 targets · 250 programmes kept of 250
+[TFT] 16 targets · 250 programmes kept of 250
+[RANDOM] 16 targets · 250 programmes kept of 250
+wrote results/responses/agreement_by_space.csv: 80 rows
+HALLMARK reproduction vs results/responses/guide_agreement_60_60.csv: max|E diff| = 2.875e-07 over 16 targets
+AGREEMENT_ALTSETS_OK

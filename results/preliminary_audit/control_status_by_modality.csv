@@ -1,0 +1,7 @@
+"control_status","value","Freq"
+"intergenic_control","Both",15188
+"not_control_by_label","Both",0
+"intergenic_control","CRISPRi",0
+"not_control_by_label","CRISPRi",92644
+"intergenic_control","CRISPRko",0
+"not_control_by_label","CRISPRko",4067

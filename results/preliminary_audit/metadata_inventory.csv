@@ -1,0 +1,7 @@
+"field","class","unique_values","missing","blank","nonfinite"
+"orig.ident","factor",1,0,0,0
+"nCount_RNA","numeric",9236,0,0,0
+"nFeature_RNA","integer",3983,0,0,0
+"percent.mt","numeric",96096,0,0,0
+"Guide","character",95,0,0,0
+"modality","character",3,0,0,0

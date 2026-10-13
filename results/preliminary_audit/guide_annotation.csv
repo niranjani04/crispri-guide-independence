@@ -1,0 +1,96 @@
+"guide_id","Guide","target_gene","guide_sequence","control_status","parsing_status","parsing_note","sequence_shared_by_labels"
+"G001","AKT2_CCCGGCAGCGGCAACGGCGC","AKT2","CCCGGCAGCGGCAACGGCGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G002","AKT2_CGGCGGCGACGCCTCCTCCG","AKT2","CGGCGGCGACGCCTCCTCCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G003","AKT2_CGTTGGGCCTGCCTCGGAGG","AKT2","CGTTGGGCCTGCCTCGGAGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G004","CNIH4_GACGGAAGGAGCGGCGGCGA","CNIH4","GACGGAAGGAGCGGCGGCGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G005","CNIH4_GCGACGGAGGAGGAGGATGG","CNIH4","GCGACGGAGGAGGAGGATGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G006","CNIH4_GGGCATCCGAGCGGGTTTGA","CNIH4","GGGCATCCGAGCGGGTTTGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G007","COTL1_CCTGCAAGCTGCGAGCGCGG","COTL1","CCTGCAAGCTGCGAGCGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G008","COTL1_CGGCGGGGATGGGAGCGCGG","COTL1","CGGCGGGGATGGGAGCGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G009","COTL1_GGTACGCGCCGAGGGCGCAC","COTL1","GGTACGCGCCGAGGGCGCAC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G010","COTL1_TACAACCTGGTGCGCGACGA","COTL1","TACAACCTGGTGCGCGACGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G011","CTBP1_GCGGAGACTCGGCACGGCGG","CTBP1","GCGGAGACTCGGCACGGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G012","CTBP1_GCGGCGGAGACTCGGCACGG","CTBP1","GCGGCGGAGACTCGGCACGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G013","CTBP1_GTCGTCGGAGCGCGGCTCAG","CTBP1","GTCGTCGGAGCGCGGCTCAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G014","CTBP1_TCAGCGGCGCGGCGGAGACT","CTBP1","TCAGCGGCGCGGCGGAGACT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G015","DCAF13_GAAGATGCTGAGCCGGAATC","DCAF13","GAAGATGCTGAGCCGGAATC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G016","EPB41L2_CCCTCTTCAGTCCCAGCCGC","EPB41L2","CCCTCTTCAGTCCCAGCCGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G017","EPB41L2_CCGGCGGCTGGGACTGAAGA","EPB41L2","CCGGCGGCTGGGACTGAAGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G018","EPB41L2_GAGGAGGCAGGCGCGGCTGC","EPB41L2","GAGGAGGCAGGCGCGGCTGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G019","EPB41L2_GCCGGCGGCTGGGACTGAAG","EPB41L2","GCCGGCGGCTGGGACTGAAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G020","ETHE1_CGATGGCGGAGGCTGTACTG","ETHE1","CGATGGCGGAGGCTGTACTG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G021","ETHE1_CGGCAGCTGAGCCAGCGCGG","ETHE1","CGGCAGCTGAGCCAGCGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G022","ETHE1_CTGTACTGAGGGTCGCCCGG","ETHE1","CTGTACTGAGGGTCGCCCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G023","ETHE1_GATGGCGGAGGCTGTACTGA","ETHE1","GATGGCGGAGGCTGTACTGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G024","GNG5_CCCGGCGGCGGGTGACCAGG","GNG5","CCCGGCGGCGGGTGACCAGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G025","GNG5_GGAGGAAAACTGAGACCTCC","GNG5","GGAGGAAAACTGAGACCTCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G026","GNG5_GGAGGGAAGGCAGAGCTTGT","GNG5","GGAGGGAAGGCAGAGCTTGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G027","GNG5_GGAGTTTCTAAAAGGCCCGG","GNG5","GGAGTTTCTAAAAGGCCCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G028","IFT25_CGCGACCCCGGACTCCACGG","IFT25","CGCGACCCCGGACTCCACGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G029","IFT25_GAGCAGGCGGAGCTGCGGGT","IFT25","GAGCAGGCGGAGCTGCGGGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G030","IFT25_GCGCGCGACCCCGGACTCCA","IFT25","GCGCGCGACCCCGGACTCCA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G031","IFT25_GCGGCGAGCAGGCGGAGCTG","IFT25","GCGGCGAGCAGGCGGAGCTG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G032","INTERGENIC_CONTROL__INTERGENIC_CONTROL_ACAATTACTCGGATACGCTC",NA,"ACAATTACTCGGATACGCTC","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G033","INTERGENIC_CONTROL__INTERGENIC_CONTROL_GCTGCAGACTAGCTATCGTA",NA,"GCTGCAGACTAGCTATCGTA","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G034","INTERGENIC_CONTROL__INTERGENIC_CONTROL_TCAGCTCCAAACGTACGTAC",NA,"TCAGCTCCAAACGTACGTAC","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G035","INTERGENIC_CONTROL_INTERGENIC_CONTROL_AGAGTTACGTCGCTTCGATC",NA,"AGAGTTACGTCGCTTCGATC","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G036","INTERGENIC_CONTROL_target_version_10.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_ACTGTGAGGTTACCTCGATA",NA,"ACTGTGAGGTTACCTCGATA","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G037","INTERGENIC_CONTROL_target_version_5.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_ACAGAGTCGCCGCATCGCAC",NA,"ACAGAGTCGCCGCATCGCAC","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G038","INTERGENIC_CONTROL_target_version_6.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_GAAGCACTAGCCGTACGTAT",NA,"GAAGCACTAGCCGTACGTAT","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G039","INTERGENIC_CONTROL_target_version_7.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_TAAATACGGTCGTTAATCCC",NA,"TAAATACGGTCGTTAATCCC","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G040","INTERGENIC_CONTROL_target_version_8.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_TGACACGGACGTATACGGAT",NA,"TGACACGGACGTATACGGAT","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G041","INTERGENIC_CONTROL_target_version_9.0_spacer_number_1_spacer_target__INTERGENIC_CONTROL_TAAGGACAGGCGTATAACGA",NA,"TAAGGACAGGCGTATAACGA","intergenic_control","parsed_explicit_intergenic","Explicit intergenic control label; no target gene assigned",FALSE
+"G042","MGAT4B_GAACAGGCTCAGAAGGGCAG","MGAT4B","GAACAGGCTCAGAAGGGCAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G043","MGAT4B_GAAGAGGAACAGGCTCAGAA","MGAT4B","GAAGAGGAACAGGCTCAGAA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G044","MGAT4B_GAAGGGCAGAGGCAGGTATC","MGAT4B","GAAGGGCAGAGGCAGGTATC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G045","MGAT4B_TGTACTCAGGGAAGAGGAAC","MGAT4B","TGTACTCAGGGAAGAGGAAC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G046","MOSMO_GATAAACTGACCATCATCTC","MOSMO","GATAAACTGACCATCATCTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G047","MOSMO_GGCGATGGCGAAGATATCGG","MOSMO","GGCGATGGCGAAGATATCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G048","MOSMO_GGCGGCGGTTCCGTCTGTGC","MOSMO","GGCGGCGGTTCCGTCTGTGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G049","MPG_ACGGAAGCACCCCTAGGACC","MPG","ACGGAAGCACCCCTAGGACC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G050","MPG_GCTTCGTGGGACTCGGACCC","MPG","GCTTCGTGGGACTCGGACCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G051","MPG_GGCTCGGGCCGGGGCTTCGT","MPG","GGCTCGGGCCGGGGCTTCGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G052","MPG_GTCCGAGTCCCACGAAGCCC","MPG","GTCCGAGTCCCACGAAGCCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G053","NAMPT_GGCGCGCGGCCCCTGTCCTC","NAMPT","GGCGCGCGGCCCCTGTCCTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G054","NDUFV2_CGCCGCGGAGAAGAACATGG","NDUFV2","CGCCGCGGAGAAGAACATGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G055","NDUFV2_GAGCGCCGCGGAGAAGAACA","NDUFV2","GAGCGCCGCGGAGAAGAACA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G056","NDUFV2_GCCGCGGAGAAGAACATGGC","NDUFV2","GCCGCGGAGAAGAACATGGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G057","NDUFV2_GCTGGGGAAGGTGAACAGTG","NDUFV2","GCTGGGGAAGGTGAACAGTG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G058","OGFOD1_GATGAATGGGAAGCGGCCAG","OGFOD1","GATGAATGGGAAGCGGCCAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G059","OGFOD1_GTGCCTTGGGAAGAGATGAA","OGFOD1","GTGCCTTGGGAAGAGATGAA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G060","OGFOD1_TGCCTTGGGAAGAGATGAAT","OGFOD1","TGCCTTGGGAAGAGATGAAT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G061","PDHA1_ACAACCCAGGAGGCACGACG","PDHA1","ACAACCCAGGAGGCACGACG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G062","PDHA1_CAACCCAGGAGGCACGACGC","PDHA1","CAACCCAGGAGGCACGACGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G063","PDHA1_GGCACCTGAAGGAGACTTGG","PDHA1","GGCACCTGAAGGAGACTTGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G064","PDHA1_GGGCACCTGAAGGAGACTTG","PDHA1","GGGCACCTGAAGGAGACTTG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G065","PYGB_CAGCGGCTTCGCCATCGCGC","PYGB","CAGCGGCTTCGCCATCGCGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G066","PYGB_CCAGAGCAGCTGCACCATCC","PYGB","CCAGAGCAGCTGCACCATCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G067","PYGB_GAGATGGAGGAGGAAAGCGG","PYGB","GAGATGGAGGAGGAAAGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G068","RPL29_CCAACACTCACCATAAGCCG","RPL29","CCAACACTCACCATAAGCCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G069","RPL29_CCGCGGCTTATGGTGAGTGT","RPL29","CCGCGGCTTATGGTGAGTGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G070","RPL29_CGCCACCCGTAAGTCGCGGA","RPL29","CGCCACCCGTAAGTCGCGGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G071","RPL29_TATGGTGAGTGTTGGCCGCG","RPL29","TATGGTGAGTGTTGGCCGCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G072","RPL9_GAATCTGAAACCATCTGCTC","RPL9","GAATCTGAAACCATCTGCTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G073","SH3KBP1_CAGCAGCAGGAGTCGCCCCG","SH3KBP1","CAGCAGCAGGAGTCGCCCCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G074","SH3KBP1_CTCGCGGGGAGCAGGAAACC","SH3KBP1","CTCGCGGGGAGCAGGAAACC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G075","SH3KBP1_GAGTCGCCCCGGGGCAGCAG","SH3KBP1","GAGTCGCCCCGGGGCAGCAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G076","SH3KBP1_GCAGCAGCAGGAGTCGCCCC","SH3KBP1","GCAGCAGCAGGAGTCGCCCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G077","SPAG7_AGCTCAGGATGGAGCCCAGT","SPAG7","AGCTCAGGATGGAGCCCAGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G078","SPAG7_CTTCTCCATGGAGCTCAGGA","SPAG7","CTTCTCCATGGAGCTCAGGA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G079","SPAG7_GCCGAGTCTCCTGGTCACCG","SPAG7","GCCGAGTCTCCTGGTCACCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G080","SPAG7_GTGGCTTCTCCATGGAGCTC","SPAG7","GTGGCTTCTCCATGGAGCTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G081","STK24_ACTGCTGGGCTGGAGCCGGG","STK24","ACTGCTGGGCTGGAGCCGGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G082","STK24_AGCAGTAGCGGCAGCAGCGG","STK24","AGCAGTAGCGGCAGCAGCGG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G083","STK24_CGGCTCCAGCCCAGCAGTAG","STK24","CGGCTCCAGCCCAGCAGTAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G084","STK24_CTGGCCGCTGGAGCCGGAGT","STK24","CTGGCCGCTGGAGCCGGAGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G085","TMED4_AGGCGCGATGGCAGGTGTCG","TMED4","AGGCGCGATGGCAGGTGTCG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G086","TMED4_GAGGCGCGATGGCAGGTGTC","TMED4","GAGGCGCGATGGCAGGTGTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G087","TMED4_TGAGGCGCGATGGCAGGTGT","TMED4","TGAGGCGCGATGGCAGGTGT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G088","TMED4_TGTCGGGGCTGGGCCTCTGC","TMED4","TGTCGGGGCTGGGCCTCTGC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G089","TMSB10_AGTGGGAGCACCAGGATCTC","TMSB10","AGTGGGAGCACCAGGATCTC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G090","TMSB10_GAGTGGGAGCACCAGGATCT","TMSB10","GAGTGGGAGCACCAGGATCT","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G091","TMSB10_GCAACGCGAGTGGGAGCACC","TMSB10","GCAACGCGAGTGGGAGCACC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G092","TMSB10_GGGCTCGGAACGAGACTGCA","TMSB10","GGGCTCGGAACGAGACTGCA","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G093","UBE2E1_AGAGAGAGACACGAGTGGCC","UBE2E1","AGAGAGAGACACGAGTGGCC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G094","UBE2E1_AGCAACAGCAACTATTAAAC","UBE2E1","AGCAACAGCAACTATTAAAC","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE
+"G095","UBE2E1_CAGCGAGAGAGAGACACGAG","UBE2E1","CAGCGAGAGAGAGACACGAG","not_control_by_label","parsed_target_sequence","Syntactic label parse only; target identity not externally validated",FALSE

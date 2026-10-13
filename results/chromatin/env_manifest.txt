@@ -1,0 +1,120 @@
+# env_manifest.txt
+# Project: crispri_perturbseq / chromatin track (Phase 1 cluster setup)
+# Host: login-student-lab.mbzu.ae (login node lo-01), MBZUAI student lab cluster
+# Generated: 2026-09-30T09:58:42Z
+
+## Python virtual environment
+venv_path        : /l/users/n.adikessavane/projects/crispri_perturbseq/envs/chromatin-venv
+interpreter      : Python 3.12.3
+base_interpreter : /usr/bin/python3 (Python 3.12.3)
+creation         : /usr/bin/python3 -m venv --without-pip
+                   NOTE: `python3 -m venv` alone FAILS on this host -- ensurepip is not
+                   installed (Debian/Ubuntu python3.12-venv package absent, no root).
+pip bootstrap    : curl https://bootstrap.pypa.io/get-pip.py | <venv>/bin/python -
+                   resulting pip 26.2.1
+install command  : <venv>/bin/pip install pandas numpy scipy statsmodels pyranges \
+                   pyBigWig pyahocorasick pyfaidx matplotlib seaborn requests
+
+## Import check (all 11 requested packages import in the venv)
+pandas 3.0.6 | numpy 2.5.3 | scipy 1.18.1 | statsmodels 0.15.0 | pyranges 0.1.4
+pyBigWig 0.3.26 | ahocorasick (pyahocorasick 2.3.1) | pyfaidx 0.9.0.4
+matplotlib 3.11.2 | seaborn 0.13.2 | requests 2.34.2
+
+## pip freeze (verbatim, from <venv>/bin/pip freeze)
+certifi==2026.7.22
+charset-normalizer==3.5.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.66.1
+formulaic==1.2.2
+idna==3.20
+interface_meta==2.0.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.26.0
+natsort==8.4.0
+ncls==0.0.70
+numpy==2.5.3
+packaging==26.3
+pandas==3.0.6
+patsy==1.0.3
+pillow==12.3.0
+pyahocorasick==2.3.1
+pyBigWig==0.3.26
+pyfaidx==0.9.0.4
+pyparsing==3.3.3
+pyranges==0.1.4
+python-dateutil==2.9.0.post0
+requests==2.34.2
+scipy==1.18.1
+seaborn==0.13.2
+six==1.17.0
+sorted_nearest==0.0.41
+statsmodels==0.15.0
+tabulate==0.10.0
+typing_extensions==4.16.0
+urllib3==2.8.0
+wrapt==2.5.0
+
+## R
+R              : /usr/bin/R, R version 4.3.3 (2024-02-29) "Angel Food Cake"
+Rscript        : /usr/bin/Rscript
+.libPaths()    : /usr/local/lib/R/site-library, /usr/lib/R/site-library, /usr/lib/R/library
+Matrix         : available (loaded successfully by the verification script)
+Seurat         : NOT installed on this host, and SeuratObject is NOT installed either.
+                 Not needed: the Rds is read through stored attributes only
+                 (see scripts/chromatin/01_verify_attr_read.R, which reuses the
+                 map_names() helper verbatim from scripts/02_preliminary_audit.R).
+                 A first attempt that used colnames()/rownames() on the assay's
+                 'features' attribute FAILED with
+                 "unable to find required package 'SeuratObject'" because those
+                 generics dispatch on the stored S4 LogMap. The attribute-only
+                 helper avoids all S4 dispatch.
+
+## Attribute-based R read, verified on the CRISPRi object
+file                     : data/raw/K562_Day14_CRISPRi.Rds (515,042,231 bytes)
+object class             : Seurat (stored version 5.3.0)
+CELL COUNT               : 111,899 (meta.data rows)
+metadata columns         : 6 -> orig.ident; nCount_RNA; nFeature_RNA; percent.mt; Guide; modality
+assays                   : RNA
+assay class              : Assay5
+ASSAY LAYER NAMES        : counts
+counts layer             : dgCMatrix, 30,282 features x 111,899 cells
+                           (mapped_features 30,282; mapped_cells 111,899)
+unique Guide labels      : 95
+
+## Reference files (/l/users/n.adikessavane/projects/crispri_perturbseq/data/reference/)
+Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+  bytes : 881964081
+  md5   : 1c8c1d3ebfa7e615cd9ac2cf00853423
+  bsdsum: 22450 861294          <- MATCHES Ensembl published CHECKSUMS
+Homo_sapiens.GRCh38.dna.primary_assembly.fa            (gunzip of the above)
+  bytes : 3151425851
+  md5   : a65212262de00761b43869d5c08c8e4d
+  bsdsum: 33417 3077565
+Homo_sapiens.GRCh38.dna.primary_assembly.fa.fai        (pyfaidx 0.9.0.4 index)
+  bytes : 6406
+  md5   : 06640e0e262c0a1494700e32f48685e1
+Homo_sapiens.GRCh38.113.gtf.gz
+  bytes : 64141785
+  md5   : f5c6ec2e1062dbfc4dbb7468abb6b84c
+  bsdsum: 44004 62639           <- MATCHES Ensembl published CHECKSUMS
+Homo_sapiens.GRCh38.113.gtf                            (gunzip of the above)
+  bytes : 1742706600
+  md5   : fd7cda1d25526f60126bfc65c84876ee
+  bsdsum: 61887 1701862
+
+## Ensembl published CHECKSUMS lines (BSD `sum`) for the two downloads
+22450 861294 Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+44004 62639 Homo_sapiens.GRCh38.113.gtf.gz
+Both reproduce exactly on the downloaded files. Ensembl publishes BSD `sum`
+values, not md5; the md5 values above are ours, recorded for future comparison.
+
+## Chromosome naming
+FASTA contigs (194): 1..22, X, Y, MT, then unplaced/unlocalised scaffolds
+  (KI270728.1, GL000225.1, ...). GTF seqnames use the identical vocabulary.
+STANDARDISED CONVENTION FOR THIS PROJECT: bare Ensembl names, no 'chr' prefix.
+CONVERSION RULE (one line): ucsc_name = 'chr' + ensembl_name, except MT -> chrM;
+  inverse: ensembl_name = ucsc_name.removeprefix('chr'), except chrM -> MT.
+  This matters for Phase 2: ENCODE/UCSC bigWig and cCRE files are UCSC-named and
+  must be converted to Ensembl names before any interval join with these tables.

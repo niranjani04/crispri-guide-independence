@@ -1,0 +1,7 @@
+"field","class","unique_values","missing","is_numeric","levels_if_few"
+"orig.ident","factor",1,0,FALSE,"K562_Day14_CRISPRi"
+"nCount_RNA","numeric",9236,0,TRUE,""
+"nFeature_RNA","integer",3983,0,TRUE,""
+"percent.mt","numeric",96096,0,TRUE,""
+"Guide","character",95,0,FALSE,""
+"modality","character",3,0,FALSE,"Both|CRISPRi|CRISPRko"

@@ -1,0 +1,55 @@
+{
+ "budget": 120,
+ "seed": 20260930,
+ "n_resamples": 100,
+ "n_pairs": {
+  "crispri": 198,
+  "crisprko": 228
+ },
+ "skipped": {
+  "crispri": [
+   [
+    "IFT25",
+    "guides with <240 cells: IFT25_GAGCAGGCGGAGCTGCGGGT"
+   ],
+   [
+    "AKT2",
+    "guides with <240 cells: AKT2_CGGCGGCGACGCCTCCTCCG"
+   ],
+   [
+    "CNIH4",
+    "guides with <240 cells: CNIH4_GCGACGGAGGAGGAGGATGG"
+   ],
+   [
+    "DCAF13",
+    "guides with <240 cells: DCAF13_GAAGATGCTGAGCCGGAATC"
+   ],
+   [
+    "NAMPT",
+    "guides with <240 cells: NAMPT_GGCGCGCGGCCCCTGTCCTC"
+   ],
+   [
+    "OGFOD1",
+    "guides with <240 cells: OGFOD1_GATGAATGGGAAGCGGCCAG;OGFOD1_GTGCCTTGGGAAGAGATGAA;OGFOD1_TGCCTTGGGAAGAGATGAAT"
+   ],
+   [
+    "RPL9",
+    "guides with <240 cells: RPL9_GAATCTGAAACCATCTGCTC"
+   ]
+  ],
+  "crisprko": [
+   [
+    "TMSB10",
+    "guides with <240 cells: TMSB10_TGGCAGACAAACCAGACATG"
+   ],
+   [
+    "DCAF13",
+    "guides with <240 cells: DCAF13_AAAGCAGGATCATAGTTTCT;DCAF13_CCAAGCAATTGACTCCATCA"
+   ],
+   [
+    "RPL9",
+    "guides with <240 cells: RPL9_TGGGTGAAAAATATATCCGC"
+   ]
+  ]
+ }
+}

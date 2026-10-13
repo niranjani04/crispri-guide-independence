@@ -1,0 +1,10 @@
+file: /l/users/n.adikessavane/projects/crispri_perturbseq/data/raw/K562_Day14_CRISPRi.Rds  bytes: 515042231 
+object class: Seurat 
+stored Seurat version: 5.3.0 
+CELL COUNT (meta.data rows): 111899   metadata columns: 6 
+metadata fields: orig.ident;nCount_RNA;nFeature_RNA;percent.mt;Guide;modality 
+assays: RNA 
+assay RNA class Assay5 ASSAY LAYER NAMES: counts 
+  layer counts class dgCMatrix dim 30282x111899 mapped_features 30282 mapped_cells 111899 
+n_unique_Guide_labels: 95 
+ATTR_READ_OK

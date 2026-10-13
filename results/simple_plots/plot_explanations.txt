@@ -1,0 +1,23 @@
+Input: data/raw/K562_Day14_CRISPRi.Rds
+Object class: Seurat
+Metadata table: meta.data; cells: 111899
+Available metadata columns: orig.ident, nCount_RNA, nFeature_RNA, percent.mt, Guide, modality
+Selected perturbation column: Guide (guide-level labels, not aggregated target genes).
+Selected total RNA count/UMI column: nCount_RNA.
+Selected detected-gene column: nFeature_RNA.
+Stored reductions: none
+The input is read only; the expression matrix is neither displayed nor used.
+
+01_top_20_perturbations.png: Each bar counts cells assigned to one Guide label. The 20 most frequent labels are shown, with the largest at the top. Longer bars indicate more cells, not stronger biological effects. Long labels are split across lines without shortening them.
+Missing or blank guide labels excluded: 0
+
+02_total_rna_counts.png: The histogram groups cells by their total RNA counts (nCount_RNA). Bar height is the number of cells in each count range. This shows variation in RNA captured per cell; no quality threshold is applied.
+
+03_detected_genes.png: The histogram shows how many genes were detected in each cell (nFeature_RNA). Bar height is the number of cells in each gene-count range. This describes detection breadth, not the expression of individual genes.
+
+04_counts_vs_detected_genes.png: Each dot represents one cell, comparing total RNA counts with detected genes. A reproducible random sample of 10000 cells is used (seed 42, without replacement). Transparency makes overlapping cells easier to see. This is a descriptive plot; no statistical model is fitted.
+
+UMAP skipped: the Seurat reductions list is empty, so no existing UMAP coordinates are available. No UMAP was recalculated and no control/perturbed grouping was needed.
+
+Histograms use all cells with finite values in the relevant column; the scatter uses cells with finite values in both columns.
+Plots created: 4

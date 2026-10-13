@@ -1,0 +1,38 @@
+# Cohort definition for the CBIO7102 CRISPRi reproducibility project.
+# This file is also the repository-root sentinel the notebooks search for:
+#   ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "config/cohort.yml").exists())
+#
+# RECONSTRUCTED on the cluster. The original lives in the authors' working copy; if a
+# notebook parses a key that is absent here, that is why.
+dataset: K562_Day14_CRISPRi
+modality: CRISPRi
+day: 14
+cell_line: K562
+source:
+  rds: data/raw/K562_Day14_CRISPRi.Rds
+  md5: f10aec2b5bc05094d804f9533d26e345
+  zenodo_record: 21282294
+  preprint_doi: 10.64898/2026.07.04.736492
+interim: data/interim/K562_Day14_CRISPRi
+control_prefix: INTERGENIC_CONTROL
+
+# The 16 four-guide CRISPRi targets, in sorted order.
+# RECONSTRUCTED: scripts/13_run_guide_transfer.py asserts
+#   old['targets'] == sorted(load_yaml('config/cohort.yml')['genes'])
+genes:
+  - COTL1
+  - CTBP1
+  - EPB41L2
+  - ETHE1
+  - GNG5
+  - IFT25
+  - MGAT4B
+  - MPG
+  - NDUFV2
+  - PDHA1
+  - RPL29
+  - SH3KBP1
+  - SPAG7
+  - STK24
+  - TMED4
+  - TMSB10

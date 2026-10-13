@@ -1,0 +1,57 @@
+loaded HALLMARK: 50 programmes
+loaded REACTOME: 250 programmes
+loaded GOBP: 250 programmes
+loaded TFT: 250 programmes
+loaded RANDOM: 250 programmes
+[A] HALLMARK done
+[A] REACTOME done
+[A] GOBP done
+[A] TFT done
+[A] RANDOM done
+
+=== (A) all bases at 50 programmes: is the response better resolved outside Hallmark? ===
+          same_mean  same_sd  E_mean  resp_norm
+space                                          
+HALLMARK     0.7874      NaN  0.0905     1.0767
+REACTOME     0.8366   0.0080  0.0671     1.0375
+TFT          0.8386   0.0097  0.0858     1.0134
+GOBP         0.8536   0.0163  0.0715     1.0093
+RANDOM       0.8991   0.0038  0.0513     0.9793
+
+(lower `same` = the guide's own response is more reproducible = more signal captured)
+
+=== (B) per-programme F across a gene's four guides, all collections pooled ===
+[B] HALLMARK done
+[B] REACTOME done
+[B] GOBP done
+[B] TFT done
+[B] RANDOM done
+
+share of all programmes vs share of each gene's top-20 most guide-discriminating:
+          share_of_pool  share_of_top20  enrichment
+space                                              
+GOBP              0.238           0.234        0.98
+HALLMARK          0.048           0.100        2.10
+RANDOM            0.238           0.106        0.45
+REACTOME          0.238           0.281        1.18
+TFT               0.238           0.278        1.17
+
+highest-F programme per gene:
+target_gene    space                                                                 programme         F
+      STK24      TFT                                                         EGFR_TARGET_GENES 53.381684
+      CTBP1 REACTOME             REACTOME_DISEASES_ASSOCIATED_WITH_O_GLYCOSYLATION_OF_PROTEINS 52.679257
+      PDHA1 HALLMARK                                                  HALLMARK_HEME_METABOLISM 37.286265
+        MPG      TFT                                                        ZBTB1_TARGET_GENES 36.081171
+    SH3KBP1 HALLMARK                                                HALLMARK_KRAS_SIGNALING_UP 22.958073
+      IFT25 REACTOME                                REACTOME_EUKARYOTIC_TRANSLATION_ELONGATION 20.361304
+    EPB41L2      TFT                                                         SOX3_TARGET_GENES 16.096904
+       GNG5      TFT METHYLCYTOSINE_DIOXYGENASE_TET_UNIPROT_A0A023HHK9_UNREVIEWED_TARGET_GENES 14.184949
+     TMSB10 REACTOME                                  REACTOME_REGULATION_OF_INSULIN_SECRETION 11.305315
+      COTL1 REACTOME                                             REACTOME_METALLOPROTEASE_DUBS  8.534903
+      ETHE1     GOBP                                                     GOBP_WALKING_BEHAVIOR  8.363970
+     MGAT4B REACTOME                                    REACTOME_UNFOLDED_PROTEIN_RESPONSE_UPR  7.558340
+      SPAG7     GOBP                                 GOBP_CELLULAR_RESPONSE_TO_TOXIC_SUBSTANCE  7.456077
+      TMED4 REACTOME                                                  REACTOME_RRNA_PROCESSING  6.924335
+      RPL29 REACTOME                                                      REACTOME_TBC_RABGAPS  5.660635
+     NDUFV2     GOBP     GOBP_POSITIVE_REGULATION_OF_CD4_POSITIVE_ALPHA_BETA_T_CELL_ACTIVATION  5.202220
+WHERE_IS_THE_SIGNAL_OK

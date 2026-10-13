@@ -1,0 +1,23 @@
+[crispri] cells=111899 target_guides=85 controls=15188 pools cal/con/eval=5062/5063/5063 four_guide_targets=16
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/per_guide_gene_lfc.csv.gz: 1003255 rows, 85 guides, 11803 genes
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/per_guide_programme_vectors.csv: 85 guides; programmes retained per target min=50 max=50 median=50
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/guide_agreement_60_60.csv: 16 targets, 64 guides; targets with same_mean>0.75 = 12/16
+[crisprko] cells=97458 target_guides=87 controls=12426 pools cal/con/eval=4142/4142/4142 four_guide_targets=18
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/per_guide_gene_lfc_crisprko.csv.gz: 1072623 rows, 87 guides, 12329 genes
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/per_guide_programme_vectors_crisprko.csv: 87 guides; programmes retained per target min=50 max=50 median=50
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/guide_agreement_60_60_crisprko.csv: 18 targets, 72 guides; targets with same_mean>0.75 = 14/18
+comparable four-guide targets in both modalities: 12 ['CTBP1', 'EPB41L2', 'ETHE1', 'GNG5', 'IFT25', 'MGAT4B', 'MPG', 'PDHA1', 'SH3KBP1', 'STK24', 'TMED4', 'TMSB10']
+four-guide in CRISPRi only: ['COTL1', 'NDUFV2', 'RPL29', 'SPAG7']
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/programme_vectors_harmonised.csv: 96 guide-modality rows over 12 targets
+sceptre rows=2573970 guides=85 genes=30282
+sceptre guides with a parsed 20-nt spacer: 2573970 rows, 85 spacers
+joined pairs (by spacer + gene) = 1003255; spacers matched = 85
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/sceptre_crosscheck.csv: overall pearson r=0.9102 spearman=0.8768 n=1000026
+VERIFY PDHA1: same_mean=0.4425 same_median=0.4379 E_mean=0.1975 E_median=0.1775
+VERIFY CTBP1: same_mean=0.3412 same_median=0.3375 E_mean=0.0885 E_median=0.0840
+VERIFY RPL29: same_mean=0.4046 same_median=0.3910 E_mean=0.0029 E_median=0.0085
+VERIFY MPG: same_mean=0.7994 same_median=0.7719 E_mean=0.2733 E_median=0.3199
+VERIFY CTBP1 g1: same=0.3704 other=0.4120 ref_norm=1.4111
+VERIFY CTBP1 g2: same=0.3761 other=0.3929 ref_norm=1.4489
+VERIFY CTBP1 g3: same=0.4521 other=0.5171 ref_norm=1.3510
+VERIFY CTBP1 g4: same=0.1663 other=0.3966 ref_norm=2.3187

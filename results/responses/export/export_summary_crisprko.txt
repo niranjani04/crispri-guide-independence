@@ -1,0 +1,15 @@
+input=data/raw/K562_Day14_CRISPRko.Rds
+md5=2b5ca12acf94e6f4f0e5f2a9bf59ac41
+modality=crisprko
+seed=20260930
+cells=97458
+genes_in_assay=30519
+genes_retained=12329
+calibration=4142
+construction=4142
+evaluation=4142
+control_cells=12426
+panel_plus_controls=86452
+four_guide_targets=AKT2,CNIH4,CTBP1,EPB41L2,ETHE1,GNG5,IFT25,MGAT4B,MOSMO,MPG,OGFOD1,PDHA1,PYGB,SH3KBP1,STK24,TMED4,TMSB10,UBE2E1
+gmt=/l/users/n.adikessavane/projects/crispri_perturbseq/data/reference/msigdb/h.all.v2025.1.Hs.symbols.gmt
+gmt_md5=ccb79604c80d66bc5990b27f1c68d23d

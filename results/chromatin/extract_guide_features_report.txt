@@ -1,0 +1,50 @@
+guides loaded: 95 uniquely mapped from /l/users/n.adikessavane/projects/crispri_perturbseq/results/chromatin/guide_coordinates.csv
+=== GUIDES ===
+signal dnase (ENCFF413AHU): 95/95 non-NaN at 500 bp
+signal atac (ENCFF357GNC): 95/95 non-NaN at 500 bp
+signal h3k4me3 (ENCFF405ZDL): 95/95 non-NaN at 500 bp
+signal h3k27ac (ENCFF465GBD): 95/95 non-NaN at 500 bp
+signal h3k9me3 (ENCFF632NQA): 95/95 non-NaN at 500 bp
+signal h3k27me3 (ENCFF582IMB): 95/95 non-NaN at 500 bp
+signal ctcf (ENCFF336UPT): 95/95 non-NaN at 500 bp
+peaks dnase_peak (ENCFF821KDJ): 14/95 guides inside a peak
+peaks h3k9me3_peak (ENCFF963GZJ): 0/95 guides inside a peak
+peaks h3k4me3_peak (ENCFF616DLO): 77/95 guides inside a peak
+peaks h3k27ac_peak (ENCFF038DDS): 57/95 guides inside a peak
+peaks h3k27me3_peak (ENCFF049HUP): 1/95 guides inside a peak
+peaks ctcf_peak (ENCFF396BZQ): 3/95 guides inside a peak
+cCRE class counts: {'PLS': 67, 'none': 21, 'PLS,CTCF-bound': 4, 'Low-DNase': 3}
+CpG island: 83/95 guides inside an island
+=== NULL (TSS-proximal random positions) ===
+null: 171867 protein-coding transcript TSSs parsed from GTF
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal dnase (ENCFF413AHU): 4998/5000 non-NaN at 500 bp
+  MISSING CONTIG chrM in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal atac (ENCFF357GNC): 4997/5000 non-NaN at 500 bp
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal h3k4me3 (ENCFF405ZDL): 4998/5000 non-NaN at 500 bp
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal h3k27ac (ENCFF465GBD): 4998/5000 non-NaN at 500 bp
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal h3k9me3 (ENCFF632NQA): 4998/5000 non-NaN at 500 bp
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal h3k27me3 (ENCFF582IMB): 4998/5000 non-NaN at 500 bp
+  MISSING CONTIG chrKI270728.1 in bigWig
+  MISSING CONTIG chrKI270728.1 in bigWig
+signal ctcf (ENCFF336UPT): 4998/5000 non-NaN at 500 bp
+peaks dnase_peak (ENCFF821KDJ): 876/5000 guides inside a peak
+peaks h3k9me3_peak (ENCFF963GZJ): 13/5000 guides inside a peak
+peaks h3k4me3_peak (ENCFF616DLO): 2176/5000 guides inside a peak
+peaks h3k27ac_peak (ENCFF038DDS): 1649/5000 guides inside a peak
+peaks h3k27me3_peak (ENCFF049HUP): 54/5000 guides inside a peak
+peaks ctcf_peak (ENCFF396BZQ): 276/5000 guides inside a peak
+cCRE class counts: {'none': 2337, 'PLS': 1144, 'Low-DNase': 916, 'PLS,CTCF-bound': 269, 'pELS': 190, 'pELS,CTCF-bound': 41, 'DNase-only': 38, 'DNase-H3K4me3': 22, 'CTCF-only,CTCF-bound': 19, 'dELS': 18, 'DNase-H3K4me3,CTCF-bound': 4, 'dELS,CTCF-bound': 2}
+CpG island: 2028/5000 guides inside an island
+median guide DNase percentile vs null: 70.5

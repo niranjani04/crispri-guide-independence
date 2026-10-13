@@ -1,0 +1,12 @@
+[crispri] cells=111899 target_guides=85 pools cal/con/eval=5062/5063/5063 four_guide=16
+[crisprko] cells=97458 target_guides=87 pools cal/con/eval=4142/4142/4142 four_guide=18
+[crispri] pairs=210 over 19 targets; skipped=[('AKT2', 'guides with <120 cells: AKT2_CGGCGGCGACGCCTCCTCCG'), ('CNIH4', 'guides with <120 cells: CNIH4_GCGACGGAGGAGGAGGATGG'), ('DCAF13', 'only one guide observed - no within-target pair'), ('NAMPT', 'only one guide observed - no within-target pair'), ('OGFOD1', 'guides with <120 cells: OGFOD1_GATGAATGGGAAGCGGCCAG;OGFOD1_GTGCCTTGGGAAGAGATGAA'), ('RPL9', 'guides with <120 cells: RPL9_GAATCTGAAACCATCTGCTC')]
+[crisprko] pairs=242 over 23 targets; skipped=[('RPL9', 'only one guide observed - no within-target pair')]
+[crispri] RNG reproduction check on 64 guides: max|other diff|=4.957e-06 max|same diff|=4.779e-06
+[crisprko] RNG reproduction check on 72 guides: max|other diff|=4.475e-06 max|same diff|=4.577e-06
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/pairwise_agreement_60_60.csv: 452 ordered pairs (210 CRISPRi + 242 CRISPRko)
+metadata columns present in the CRISPRi object: orig.ident [factor, 1 unique]; nCount_RNA [numeric, 9236 unique]; nFeature_RNA [integer, 3983 unique]; percent.mt [numeric, 96096 unique]; Guide [character, 95 unique]; modality [character, 3 unique]
+candidate batch columns: ['orig.ident', 'modality', 'barcode_suffix']
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/guide_batch_composition.csv: 95 guide labels, 3 candidate batch columns
+wrote /l/users/n.adikessavane/projects/crispri_perturbseq/results/responses/pdha1_ctbp1_batch_stratified.csv: 47 rows
+PDHA1 pooled heme contrast g3-g4 = 0.5147 control SD (z_g3=0.4406, z_g4=-0.0742, sd_cal=0.06791)

@@ -1,0 +1,30 @@
+# Datasets: ~40 GB, all public. See data/README.md and scripts/fetch_data.sh
+/data/*
+!/data/README.md
+
+# Environments and build artefacts
+/envs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.Rhistory
+.RData
+
+# Second renderings of notebooks that are committed as .ipynb
+/notebooks/eng/html/
+/notebooks/eng/_translation/
+
+# Download transcripts (the download scripts themselves are committed)
+/logs/*.log
+
+# Superseded run directories
+/results/runs/*.superseded.*
+
+# Result files above 50 MB - regenerable, see README "What is deliberately not here"
+/results/responses/fullspace/
+/results/responses/altsets/*/programme_sums_own_crispri.csv.gz
+
+# Partial downloads and OS cruft
+*.part
+.DS_Store
+Thumbs.db

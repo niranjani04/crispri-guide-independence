@@ -1,0 +1,13 @@
+cells=111899 genes_retained=11803 calibration=5062
+cell order and pool assignment reproduce results/responses/export/cells_crispri.csv.gz
+[REACTOME] 1787 sets in file, 897 with 15-500 measured genes
+[REACTOME] subsampled to 250 sets (seed 20260930)
+[REACTOME] 250 sets written; measured size median 40 (range 15-465)
+[GOBP] 7583 sets in file, 3055 with 15-500 measured genes
+[GOBP] subsampled to 250 sets (seed 20260930)
+[GOBP] 250 sets written; measured size median 38 (range 15-480)
+[TFT] 505 sets in file, 266 with 15-500 measured genes
+[TFT] subsampled to 250 sets (seed 20260930)
+[TFT] 250 sets written; measured size median 118 (range 15-496)
+[RANDOM] 250 sets written; measured size median 38 (range 15-465)
+PROGRAMME_SUMS_ALT_OK crispri

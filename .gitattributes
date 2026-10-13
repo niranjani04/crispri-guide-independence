@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.ipynb linguist-documentation
+*.Rds  binary
+*.gz   binary
+*.bin  binary
+*.f32  binary
+*.png  binary
+*.bigWig binary

@@ -1,0 +1,118 @@
+{
+ "n_cells_total_crispri": 111899,
+ "n_cells_panel_plus_controls": 91135,
+ "n_intergenic_control_cells": 15188,
+ "control_pool_sizes": {
+  "calibration": 5062,
+  "construction": 5063,
+  "evaluation": 5063
+ },
+ "n_genes_retained_crispri": 11803,
+ "n_target_guides_crispri": 85,
+ "four_guide_targets_crispri": [
+  "COTL1",
+  "CTBP1",
+  "EPB41L2",
+  "ETHE1",
+  "GNG5",
+  "IFT25",
+  "MGAT4B",
+  "MPG",
+  "NDUFV2",
+  "PDHA1",
+  "RPL29",
+  "SH3KBP1",
+  "SPAG7",
+  "STK24",
+  "TMED4",
+  "TMSB10"
+ ],
+ "n_programmes_retained_per_target": {
+  "min": 50,
+  "max": 50,
+  "median": 50
+ },
+ "seed": 20260930,
+ "n_cells_total_crisprko": 97458,
+ "n_intergenic_control_cells_crisprko": 12426,
+ "n_genes_retained_crisprko": 12329,
+ "n_target_guides_crisprko": 87,
+ "four_guide_targets_crisprko": [
+  "AKT2",
+  "CNIH4",
+  "CTBP1",
+  "EPB41L2",
+  "ETHE1",
+  "GNG5",
+  "IFT25",
+  "MGAT4B",
+  "MOSMO",
+  "MPG",
+  "OGFOD1",
+  "PDHA1",
+  "PYGB",
+  "SH3KBP1",
+  "STK24",
+  "TMED4",
+  "TMSB10",
+  "UBE2E1"
+ ],
+ "n_crisprko_comparable_targets": 12,
+ "comparable_targets": [
+  "CTBP1",
+  "EPB41L2",
+  "ETHE1",
+  "GNG5",
+  "IFT25",
+  "MGAT4B",
+  "MPG",
+  "PDHA1",
+  "SH3KBP1",
+  "STK24",
+  "TMED4",
+  "TMSB10"
+ ],
+ "crisprko_control_pool_sizes": {
+  "calibration": 4142,
+  "construction": 4142,
+  "evaluation": 4142
+ },
+ "sceptre_obtained": true,
+ "sceptre": {
+  "n_pairs": 1000026,
+  "pearson_r": 0.9102392565596507,
+  "spearman_rho": 0.876822390410543
+ },
+ "targets_same_gt_0.75": 12,
+ "n_targets_agreement": 16,
+ "ctbp1_guides": [
+  {
+   "g_label": "g1",
+   "spacer": "GCGGAGACTCGGCACGGCGG",
+   "same_mean": 0.3703780622771095,
+   "other_mean": 0.4120385955523577,
+   "reference_norm_mean": 1.41114759113862
+  },
+  {
+   "g_label": "g2",
+   "spacer": "GCGGCGGAGACTCGGCACGG",
+   "same_mean": 0.37606683835246085,
+   "other_mean": 0.39293819334119157,
+   "reference_norm_mean": 1.448925922646748
+  },
+  {
+   "g_label": "g3",
+   "spacer": "GTCGTCGGAGCGCGGCTCAG",
+   "same_mean": 0.45205955437414375,
+   "other_mean": 0.5171104380851896,
+   "reference_norm_mean": 1.3510138456143375
+  },
+  {
+   "g_label": "g4",
+   "spacer": "TCAGCGGCGCGGCGGAGACT",
+   "same_mean": 0.16633213204589378,
+   "other_mean": 0.39655044246108095,
+   "reference_norm_mean": 2.318738800107291
+  }
+ ]
+}

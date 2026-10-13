@@ -1,0 +1,6 @@
+"rule","failed_cells"
+"nCount_RNA >= 1000",0
+"nFeature_RNA >= 500",0
+"percent.mt < 15",0
+"all three finite",0
+"combined",0

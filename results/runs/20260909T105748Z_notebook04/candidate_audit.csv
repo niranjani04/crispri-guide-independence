@@ -1,0 +1,22 @@
+gene,panel,ncbi_gene_id,role_ru,source_url,present,control_detected,in_original_hallmark,retained
+ALAS1,heme_synthesis,211,Первый шаг синтеза гема; широко используемая изоформа,https://www.ncbi.nlm.nih.gov/gene/211,True,0.12041058033951836,False,True
+ALAS2,heme_synthesis,212,Первый шаг синтеза гема; эритроидная изоформа,https://www.ncbi.nlm.nih.gov/gene/212,True,0.050532964863797866,True,True
+ALAD,heme_synthesis,210,Второй шаг синтеза гема,https://www.ncbi.nlm.nih.gov/gene/210,True,0.0341492301618634,True,True
+HMBS,heme_synthesis,3145,Третий шаг синтеза гема,https://www.ncbi.nlm.nih.gov/gene/3145,True,0.4184761152783261,True,True
+UROS,heme_synthesis,7390,Четвёртый шаг синтеза гема,https://www.ncbi.nlm.nih.gov/gene/7390,True,0.0756020529016976,True,True
+UROD,heme_synthesis,7389,Декарбоксилирование уропорфириногена,https://www.ncbi.nlm.nih.gov/gene/7389,True,0.8379392025266482,True,True
+CPOX,heme_synthesis,1371,Шестой шаг синтеза гема,https://www.ncbi.nlm.nih.gov/gene/1371,True,0.06731148835373076,True,True
+PPOX,heme_synthesis,5498,Предпоследний шаг синтеза гема,https://www.ncbi.nlm.nih.gov/gene/5498,True,0.06079747335175681,True,True
+FECH,heme_synthesis,2235,Включение железа в протопорфирин IX,https://www.ncbi.nlm.nih.gov/gene/2235,True,0.18476115278326097,True,True
+TFRC,iron_uptake,7037,Рецептор для клеточного поглощения железа,https://www.ncbi.nlm.nih.gov/gene/7037,True,0.6573233320173707,True,True
+SLC11A2,iron_uptake,4891,Перенос двухвалентных металлов; участие в усвоении железа,https://www.ncbi.nlm.nih.gov/gene/4891,True,0.1512041058033952,True,True
+SLC25A37,iron_uptake,51312,Ввоз железа в митохондрии,https://www.ncbi.nlm.nih.gov/gene/51312,True,0.4654559810501382,True,True
+SLC25A28,iron_uptake,81894,Предполагаемый перенос железа в митохондрии,https://www.ncbi.nlm.nih.gov/gene/81894,True,0.027240426371891037,False,True
+GYPA,erythroid_membrane,2993,Гликофорин A эритроцитарной мембраны,https://www.ncbi.nlm.nih.gov/gene/2993,True,0.2937228582708251,True,True
+GYPB,erythroid_membrane,2994,Гликофорин B эритроцитарной мембраны,https://www.ncbi.nlm.nih.gov/gene/2994,True,0.11271219897354916,True,True
+SLC4A1,erythroid_membrane,6521,Обмен хлорида и бикарбоната; эритроцитарная мембрана,https://www.ncbi.nlm.nih.gov/gene/6521,True,0.0013817607579944729,True,False
+EPB42,erythroid_membrane,2038,Белок 4.2 эритроцитарной мембраны,https://www.ncbi.nlm.nih.gov/gene/2038,True,0.003355704697986577,True,False
+ANK1,erythroid_membrane,286,Связь мембранных белков с цитоскелетом,https://www.ncbi.nlm.nih.gov/gene/286,True,0.6006711409395973,True,True
+RHAG,erythroid_membrane,6005,Эритроцитарный мембранный гликопротеин,https://www.ncbi.nlm.nih.gov/gene/6005,True,0.773983418870904,True,True
+SPTA1,erythroid_membrane,6708,Альфа-спектрин эритроцитарного цитоскелета,https://www.ncbi.nlm.nih.gov/gene/6708,True,0.16225819186735096,True,True
+SPTB,erythroid_membrane,6710,Бета-спектрин; стабильность эритроцитарной мембраны,https://www.ncbi.nlm.nih.gov/gene/6710,True,0.16600868535333596,True,True

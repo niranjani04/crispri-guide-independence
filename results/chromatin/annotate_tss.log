@@ -1,0 +1,122 @@
+GTF: 387944 transcripts, 78932 genes
+=== TARGET LABEL -> ENSEMBL gene_name ===
+  AKT2	->	AKT2	(exact_gene_name)
+  CNIH4	->	CNIH4	(exact_gene_name)
+  COTL1	->	COTL1	(exact_gene_name)
+  CTBP1	->	CTBP1	(exact_gene_name)
+  DCAF13	->	DCAF13	(exact_gene_name)
+  EPB41L2	->	EPB41L2	(exact_gene_name)
+  ETHE1	->	ETHE1	(exact_gene_name)
+  GNG5	->	GNG5	(exact_gene_name)
+  IFT25	->	IFT25	(exact_gene_name)
+  MGAT4B	->	MGAT4B	(exact_gene_name)
+  MOSMO	->	MOSMO	(exact_gene_name)
+  MPG	->	MPG	(exact_gene_name)
+  NAMPT	->	NAMPT	(exact_gene_name)
+  NDUFV2	->	NDUFV2	(exact_gene_name)
+  OGFOD1	->	OGFOD1	(exact_gene_name)
+  PDHA1	->	PDHA1	(exact_gene_name)
+  PYGB	->	PYGB	(exact_gene_name)
+  RPL29	->	RPL29	(exact_gene_name)
+  RPL9	->	RPL9	(exact_gene_name)
+  SH3KBP1	->	SH3KBP1	(exact_gene_name)
+  SPAG7	->	SPAG7	(exact_gene_name)
+  STK24	->	STK24	(exact_gene_name)
+  TMED4	->	TMED4	(exact_gene_name)
+  TMSB10	->	TMSB10	(exact_gene_name)
+  UBE2E1	->	UBE2E1	(exact_gene_name)
+
+=== SHARED / BIDIRECTIONAL PROMOTERS (TSS-TSS <= 2 kb) ===
+27 gene pairs involving a target gene
+chrom  gene_a          gene_b gene_b_biotype gene_a_strand gene_b_strand  min_tss_distance_bp       orientation_class
+    7   NAMPT       NAMPT-AS1         lncRNA             -             +                    7 divergent_bidirectional
+    4   CTBP1        CTBP1-DT         lncRNA             -             +                   11              convergent
+    1    GNG5          SPATA1 protein_coding             -             +                   27 divergent_bidirectional
+   18  NDUFV2 ENSG00000265257         lncRNA             +             +                   37      tandem_same_strand
+   16   MOSMO ENSG00000275445         lncRNA             +             -                   49 divergent_bidirectional
+   18  NDUFV2 ENSG00000288939         lncRNA             +             -                   61 divergent_bidirectional
+    5  MGAT4B          SQSTM1 protein_coding             -             +                   64 divergent_bidirectional
+    4    RPL9            LIAS protein_coding             -             +                   73 divergent_bidirectional
+    6 EPB41L2 ENSG00000298304         lncRNA             -             +                   84 divergent_bidirectional
+   13   STK24       STK24-AS1         lncRNA             -             +                   93 divergent_bidirectional
+   16  OGFOD1          NUDT21 protein_coding             +             -                  170 divergent_bidirectional
+    8  DCAF13        SLC25A32 protein_coding             +             -                  176 divergent_bidirectional
+   17   SPAG7 ENSG00000262429         lncRNA             -             +                  178 divergent_bidirectional
+    3  UBE2E1      UBE2E1-AS1         lncRNA             +             -                  184 divergent_bidirectional
+    7   TMED4 ENSG00000287574         lncRNA             -             +                  208 divergent_bidirectional
+    1   IFT25          LRRC42 protein_coding             -             +                  378 divergent_bidirectional
+   17   SPAG7 ENSG00000234203         lncRNA             -             +                  433 divergent_bidirectional
+    5  MGAT4B         MIR1229          miRNA             -             -                  489      tandem_same_strand
+   19    AKT2          MIR641          miRNA             -             -                  524      tandem_same_strand
+   16     MPG          RHBDF1 protein_coding             +             -                  652 divergent_bidirectional
+   17   SPAG7          CAMTA2 protein_coding             -             -                 1264      tandem_same_strand
+    2  TMSB10         TRABD2A protein_coding             +             -                 1352              convergent
+   18  NDUFV2 ENSG00000263847         lncRNA             +             -                 1510 divergent_bidirectional
+    2  TMSB10 ENSG00000287625         lncRNA             +             +                 1677      tandem_same_strand
+   19   ETHE1          ZNF575 protein_coding             -             +                 1695              convergent
+    4    RPL9 ENSG00000298395         lncRNA             -             -                 1782      tandem_same_strand
+   17   SPAG7         MIR6864          miRNA             -             -                 1954      tandem_same_strand
+
+=== OGFOD1 / NUDT21 CONTROL CHECK ===
+OGFOD1 transcripts=11 strand={'+'} TSS=[56451521, 56451523, 56451524, 56451533, 56451540, 56451554, 56451556, 56451562, 56458129]
+NUDT21 transcripts=7 strand={'-'} TSS=[56435212, 56439735, 56447047, 56449259, 56451332, 56451351, 56452199]
+all pairwise TSS-TSS distances: [170, 172, 173, 182, 189, 191, 192, 201, 203, 205, 208, 211, 222, 224, 230, 637, 643, 645, 659, 666, 675, 676, 678, 2262, 2264, 2265, 2274, 2281, 2295, 2297, 2303, 4474, 4476, 4477, 4486, 4493, 4507, 4509, 4515, 5930, 6778, 6797, 8870, 11082, 11786, 11788, 11789, 11798, 11805, 11819, 11821, 11827, 16309, 16311, 16312, 16321, 16328, 16342, 16344, 16350, 18394, 22917]
+min TSS-TSS distance = 170 bp; 222 bp present: True
+
+=== LABEL vs NEAREST-GENE DISAGREEMENTS ===
+4 guides
+  G054	NDUFV2_CGCCGCGGAGAAGAACATGG	label=NDUFV2(->NDUFV2) but nearest TSS is ENSG00000265257 [lncRNA] at +16 bp; nearest NDUFV2 TSS at 52 bp
+  G055	NDUFV2_GAGCGCCGCGGAGAAGAACA	label=NDUFV2(->NDUFV2) but nearest TSS is ENSG00000265257 [lncRNA] at +18 bp; nearest NDUFV2 TSS at 56 bp
+  G056	NDUFV2_GCCGCGGAGAAGAACATGGC	label=NDUFV2(->NDUFV2) but nearest TSS is ENSG00000265257 [lncRNA] at +14 bp; nearest NDUFV2 TSS at 52 bp
+  G057	NDUFV2_GCTGGGGAAGGTGAACAGTG	label=NDUFV2(->NDUFV2) but nearest TSS is ENSG00000265257 [lncRNA] at -12 bp; nearest NDUFV2 TSS at 26 bp
+
+=== GUIDES WITHIN 1 kb OF A NON-LABEL GENE TSS ===
+48 guides
+  G011	CTBP1_GCGGAGACTCGGCACGGCGG	CTBP1-DT(lncRNA,+)+70
+  G012	CTBP1_GCGGCGGAGACTCGGCACGG	CTBP1-DT(lncRNA,+)+74
+  G013	CTBP1_GTCGTCGGAGCGCGGCTCAG	CTBP1-DT(lncRNA,+)-94
+  G014	CTBP1_TCAGCGGCGCGGCGGAGACT	CTBP1-DT(lncRNA,+)+82
+  G015	DCAF13_GAAGATGCTGAGCCGGAATC	SLC25A32(protein_coding,-)-276
+  G016	EPB41L2_CCCTCTTCAGTCCCAGCCGC	ENSG00000298304(lncRNA,+)-212
+  G017	EPB41L2_CCGGCGGCTGGGACTGAAGA	ENSG00000298304(lncRNA,+)-210
+  G018	EPB41L2_GAGGAGGCAGGCGCGGCTGC	ENSG00000298304(lncRNA,+)-190
+  G019	EPB41L2_GCCGGCGGCTGGGACTGAAG	ENSG00000298304(lncRNA,+)-208
+  G024	GNG5_CCCGGCGGCGGGTGACCAGG	SPATA1(protein_coding,+)+126
+  G025	GNG5_GGAGGAAAACTGAGACCTCC	SPATA1(protein_coding,+)+144
+  G026	GNG5_GGAGGGAAGGCAGAGCTTGT	SPATA1(protein_coding,+)+90
+  G027	GNG5_GGAGTTTCTAAAAGGCCCGG	SPATA1(protein_coding,+)+112
+  G028	IFT25_CGCGACCCCGGACTCCACGG	LRRC42(protein_coding,+)-402
+  G029	IFT25_GAGCAGGCGGAGCTGCGGGT	LRRC42(protein_coding,+)-432
+  G030	IFT25_GCGCGCGACCCCGGACTCCA	LRRC42(protein_coding,+)-398
+  G031	IFT25_GCGGCGAGCAGGCGGAGCTG	LRRC42(protein_coding,+)-426
+  G042	MGAT4B_GAACAGGCTCAGAAGGGCAG	SQSTM1(protein_coding,+)+404
+  G043	MGAT4B_GAAGAGGAACAGGCTCAGAA	SQSTM1(protein_coding,+)+398
+  G044	MGAT4B_GAAGGGCAGAGGCAGGTATC	SQSTM1(protein_coding,+)+414
+  G045	MGAT4B_TGTACTCAGGGAAGAGGAAC	SQSTM1(protein_coding,+)+388
+  G046	MOSMO_GATAAACTGACCATCATCTC	ENSG00000275445(lncRNA,-)-252
+  G047	MOSMO_GGCGATGGCGAAGATATCGG	ENSG00000275445(lncRNA,-)-292
+  G048	MOSMO_GGCGGCGGTTCCGTCTGTGC	ENSG00000275445(lncRNA,-)-52
+  G053	NAMPT_GGCGCGCGGCCCCTGTCCTC	NAMPT-AS1(lncRNA,+)-296
+  G054	NDUFV2_CGCCGCGGAGAAGAACATGG	ENSG00000265257(lncRNA,+)+16;ENSG00000288939(lncRNA,-)-182
+  G055	NDUFV2_GAGCGCCGCGGAGAAGAACA	ENSG00000265257(lncRNA,+)+18;ENSG00000288939(lncRNA,-)-186
+  G056	NDUFV2_GCCGCGGAGAAGAACATGGC	ENSG00000265257(lncRNA,+)+14;ENSG00000288939(lncRNA,-)-182
+  G057	NDUFV2_GCTGGGGAAGGTGAACAGTG	ENSG00000265257(lncRNA,+)-12;ENSG00000288939(lncRNA,-)-156
+  G058	OGFOD1_GATGAATGGGAAGCGGCCAG	NUDT21(protein_coding,-)-270
+  G059	OGFOD1_GTGCCTTGGGAAGAGATGAA	NUDT21(protein_coding,-)-256
+  G060	OGFOD1_TGCCTTGGGAAGAGATGAAT	NUDT21(protein_coding,-)-258
+  G072	RPL9_GAATCTGAAACCATCTGCTC	LIAS(protein_coding,+)-156
+  G077	SPAG7_AGCTCAGGATGGAGCCCAGT	ENSG00000262429(lncRNA,+)-212;ENSG00000234203(lncRNA,+)-466
+  G078	SPAG7_CTTCTCCATGGAGCTCAGGA	ENSG00000262429(lncRNA,+)-222;ENSG00000234203(lncRNA,+)-478
+  G079	SPAG7_GCCGAGTCTCCTGGTCACCG	ENSG00000262429(lncRNA,+)-254;ENSG00000234203(lncRNA,+)-508
+  G080	SPAG7_GTGGCTTCTCCATGGAGCTC	ENSG00000262429(lncRNA,+)-226;ENSG00000234203(lncRNA,+)-482
+  G081	STK24_ACTGCTGGGCTGGAGCCGGG	STK24-AS1(lncRNA,+)-186
+  G082	STK24_AGCAGTAGCGGCAGCAGCGG	STK24-AS1(lncRNA,+)-200
+  G083	STK24_CGGCTCCAGCCCAGCAGTAG	STK24-AS1(lncRNA,+)-188
+  G084	STK24_CTGGCCGCTGGAGCCGGAGT	STK24-AS1(lncRNA,+)-146
+  G085	TMED4_AGGCGCGATGGCAGGTGTCG	ENSG00000287574(lncRNA,+)-292
+  G086	TMED4_GAGGCGCGATGGCAGGTGTC	ENSG00000287574(lncRNA,+)-290
+  G087	TMED4_TGAGGCGCGATGGCAGGTGT	ENSG00000287574(lncRNA,+)-290
+  G088	TMED4_TGTCGGGGCTGGGCCTCTGC	ENSG00000287574(lncRNA,+)-306
+  G093	UBE2E1_AGAGAGAGACACGAGTGGCC	UBE2E1-AS1(lncRNA,-)+890
+  G094	UBE2E1_AGCAACAGCAACTATTAAAC	UBE2E1-AS1(lncRNA,-)+934
+  G095	UBE2E1_CAGCGAGAGAGAGACACGAG	UBE2E1-AS1(lncRNA,-)+896

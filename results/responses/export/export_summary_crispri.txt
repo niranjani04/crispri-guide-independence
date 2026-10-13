@@ -1,0 +1,15 @@
+input=data/raw/K562_Day14_CRISPRi.Rds
+md5=f10aec2b5bc05094d804f9533d26e345
+modality=crispri
+seed=20260930
+cells=111899
+genes_in_assay=30282
+genes_retained=11803
+calibration=5062
+construction=5063
+evaluation=5063
+control_cells=15188
+panel_plus_controls=91135
+four_guide_targets=COTL1,CTBP1,EPB41L2,ETHE1,GNG5,IFT25,MGAT4B,MPG,NDUFV2,PDHA1,RPL29,SH3KBP1,SPAG7,STK24,TMED4,TMSB10
+gmt=/l/users/n.adikessavane/projects/crispri_perturbseq/data/reference/msigdb/h.all.v2025.1.Hs.symbols.gmt
+gmt_md5=ccb79604c80d66bc5990b27f1c68d23d

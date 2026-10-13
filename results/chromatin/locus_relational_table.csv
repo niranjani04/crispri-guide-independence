@@ -1,0 +1,17 @@
+gene,promoter_ccre,n_enhancers,nearest_enh_kb,median_enh_kb,max_enh_kb,n_ctcf_bound_elements,in_contact_domain,loop_anchors_25kb,guide_links_to_other_gene
+SH3KBP1,"Low-DNase, Promoter",73,1.2,2956.9,4755.8,11,False,7,0
+COTL1,"Promoter, Proximal enhancer",17,10.1,3236.2,4647.2,1,True,9,0
+EPB41L2,Promoter,9,0.9,69.6,4950.7,0,True,2,0
+STK24,Promoter,8,0.9,36.7,98.2,1,True,3,0
+MPG,"Promoter, Proximal enhancer",3,1.3,2.0,35.4,1,False,1,0
+PDHA1,"Promoter, Proximal enhancer",3,1.5,4437.7,4681.5,1,False,6,0
+MGAT4B,"Promoter, Proximal enhancer",2,2.9,7.7,12.5,0,False,6,0
+IFT25,Promoter,2,,,,0,True,6,0
+TMSB10,"Promoter, Proximal enhancer",2,1.5,7.9,14.4,0,False,11,0
+RPL29,Promoter,1,4.3,4.3,4.3,0,False,10,0
+ETHE1,Promoter,1,6.9,6.9,6.9,0,False,6,0
+CTBP1,"Promoter, Proximal enhancer",0,,,,0,False,4,0
+GNG5,"Promoter, Proximal enhancer",0,,,,0,True,6,0
+NDUFV2,"Promoter, Proximal enhancer",0,,,,0,False,2,0
+SPAG7,"Promoter, Proximal enhancer",0,,,,0,False,4,0
+TMED4,Promoter,0,,,,0,False,15,0

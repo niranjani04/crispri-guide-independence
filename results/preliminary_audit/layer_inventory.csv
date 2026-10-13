@@ -1,0 +1,2 @@
+"assay","layer","class","genes","cells","stored_values","missing_values","nonfinite_values","negative_values","implicit_zeros_are_missing","duplicate_genes","missing_gene_names","cells_absent_from_metadata"
+"RNA","counts","dgCMatrix",30282,111899,236578887,0,0,0,FALSE,0,0,0

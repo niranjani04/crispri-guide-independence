@@ -1,0 +1,8 @@
+20,729 cells x 18,649 genes
+2,386 control cells across 9 control guides; 25 targets
+pools: calibration=796 construction=796 evaluation=794
+13,380 genes retained (detected in >=1% of 796 calibration controls)
+25 of 25 target genes are in the matrix
+62 guides with >=120 cells across 21 usable targets (>=2 qualifying guides, target gene measured)
+50 programmes written
+EXPORT_H5AD_OK
