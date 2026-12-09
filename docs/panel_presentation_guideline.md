@@ -131,12 +131,21 @@ negative is improvement.
 panel member who reads the figure will catch it.
 
 **(d) Nothing predicts the 13 %** - the elimination, in one breath. Knockdown depth varies
-**2.8-fold** within a target (ICC 0.32). Local GC content (±250 bp) predicts knockdown
-depth (-0.475 log2/SD, p = 0.0006; LR 11.97 on 2 df, p = 0.0025, survives Bonferroni over 8
-predictors). TSS offset, strand, DNase, ATAC, active marks and spacer GC predict **nothing**
-(p ≥ 0.24; DNase 0.30, ATAC 1.00, spacer GC 0.889). And knockdown depth does not explain
-response: the pairs that differ most in knockdown are not the pairs that differ most in
-response. The gene-set basis is not driving it either - GO-BP, Reactome, TFT and random
+**2.8-fold** within a target (median within-target range 1.485 log2, ICC 0.32, so 68 % of
+knockdown variance sits *within* target). **No measured feature predicts knockdown within a
+gene**: ten features tested by exact within-gene permutation over all 24 label permutations
+per gene, smallest p = 0.070 (CTCF), Holm-adjusted 0.700. That covers TSS offset, strand,
+DNase, ATAC, H3K4me3, H3K27ac, CTCF, spacer GC, window GC, CpG o/e and GG-in-seed. Say it as
+**"no evidence", not "no effect"** - the test is underpowered below a within-gene rho of
+about 0.5. And knockdown depth does not explain response: the pairs that differ most in
+knockdown are not the pairs that differ most in response.
+
+> **Do not repeat the GC claim.** An earlier version of
+> `reports/reagent_independence_report.md` section 4 reports local GC content predicting
+> knockdown at p = 0.0006. That result is **RETRACTED** (see `CLAUDE.md`): it came from a
+> random-intercept mixed model, which blends within- and between-gene contrast, and there is
+> roughly 7x more GC variation between genes than within. Only within-gene estimators answer
+> this project's question. The committed report has not yet been corrected. The gene-set basis is not driving it either - GO-BP, Reactome, TFT and random
 sets all agree, and so does a gene-set-free control over all 11,803 genes.
 
 **The one positive, flagged as exploratory.** Enhancer count linked to a target's promoter
@@ -264,8 +273,8 @@ experiment deliberately avoids (it averages over designs chosen uniformly at ran
 **Defensible, graded `Established` or `Supported` in the report's claim table:**
 all 95 spacers map uniquely; the rebuild reproduces the notebooks; guides span a median
 38 bp with 57 of 114 pairs overlapping; frame-shifted pairs do *not* agree better at matched
-budget; knockdown varies 2.8-fold with ICC 0.32; local GC predicts knockdown depth;
-position, strand, accessibility, active marks and spacer GC do not; CTBP1-g4's distinct
+budget; knockdown varies 2.8-fold with ICC 0.32; no measured feature predicts knockdown
+within a gene (ten features, exact permutation, smallest p = 0.070, Holm 0.700); CTBP1-g4's distinct
 response is unexplained by any measured feature.
 
 **Avoid saying:**
@@ -276,5 +285,7 @@ response is unexplained by any measured feature.
   is exploratory.
 - "PDHA1's heme difference is a dose effect." Graded *Suggestive*, n = 4, ρ = -0.20, p = 0.80.
 - "87/13 holds per gene." It holds on average; 4 of 16 genes support a per-gene number.
+- "Local GC content predicts knockdown depth." **Retracted** - a between-gene artefact of a
+  random-intercept model. The committed report still states it; do not repeat it.
 - "We validated on an independent dataset." The Papalexi panel is an independent *dataset*,
   not an independent *panel of four-guide targets* - it does not test the enhancer result.

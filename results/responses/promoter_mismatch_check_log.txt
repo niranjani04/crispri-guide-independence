@@ -1,0 +1,16 @@
+target_gene g_label               spacer flagged_gene  n_transcript_tss mismatches_reported_nb01_6  min_mismatches_found  agrees
+      COTL1      g2 CGGCGGGGATGGGAGCGCGG       TTLL12                 4                          2                     2    True
+      COTL1      g2 CGGCGGGGATGGGAGCGCGG        NR6A1                 5                          3                     3    True
+      COTL1      g2 CGGCGGGGATGGGAGCGCGG          NCL                15                          3                     3    True
+      COTL1      g2 CGGCGGGGATGGGAGCGCGG        KRIT1                33                          3                     3    True
+      COTL1      g3 GGTACGCGCCGAGGGCGCAC        WDFY3                12                          2                     2    True
+      IFT25      g1 CGCGACCCCGGACTCCACGG       LRRC42                 6                          0                     0    True
+      IFT25      g3 GCGCGCGACCCCGGACTCCA       LRRC42                 6                          0                     0    True
+      IFT25      g4 GCGGCGAGCAGGCGGAGCTG       LRRC42                 6                          0                     0    True
+     MGAT4B      g4 TGTACTCAGGGAAGAGGAAC       SQSTM1                14                          0                     0    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG      C4orf48                 2                        <=2                     2    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG       PPP3CA                 9                        <=2                     1    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG       ZFC3H1                12                        <=2                     2    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG        PLAUR                16                        <=2                     1    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG        ITGA5                12                        <=2                     2    True
+      STK24      g2 AGCAGTAGCGGCAGCAGCGG       IMPDH1                12                        <=2                     2    True

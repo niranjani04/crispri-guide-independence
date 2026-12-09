@@ -1,0 +1,8 @@
+chr16:84,480,000-84,700,000 x 525 factors (323 already retrieved)
+  50/202 factors done
+  100/202 factors done
+  150/202 factors done
+  200/202 factors done
+525 of 525 factors retrieved, 0 failed: -
+1,377 peaks from 301 factors written to results/chromatin/cotl1_tf_peaks.csv
+LOCUS_TF_PEAKS_OK
