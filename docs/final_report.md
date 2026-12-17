@@ -22,7 +22,7 @@ Pooling assumes the guides are replicates, and we considered three ways that can
 
 ![fig](fig/fig01_hypotheses.png)
 
-**Figure 1.** Each guide's response is a point in a 50-dimensional space of programme scores, with control cells at the origin. **a–c**, the three hypotheses. **d**, the yardstick: *same* (olive arc) is the cosine distance between two cell samples of one guide, *other* (teal arc) the distance to another guide of the same gene, and E = *other* − *same*.
+**Figure 1.** A guide's response as a point in the 50-dimensional programme space, controls at the origin. **a–c**, the three hypotheses. **d**, the yardstick: *same* (olive) within one guide, *other* (teal) between guides, E = *other* − *same*.
 
 ---
 
@@ -42,7 +42,7 @@ Pooling assumes the guides are replicates, and we considered three ways that can
 
 ![fig](fig/fig02_promoter_pdha1.png)
 
-**Figure 2.** Promoter-scale view of one target, PDHA1, showing the chromatin evidence each guide is scored against: ENCODE K562 DNase, ATAC, H3K4me3, H3K27ac and CTCF signal, the cCRE class strip, and the four spacers with their offsets from the design transcription start and their knockdown depths. All four guides sit inside a single promoter-like element spanning 30 bp, yet their knockdown ranges from −3.59 to −2.09 log2.
+**Figure 2.** Promoter-scale view of PDHA1: ENCODE K562 DNase, ATAC, H3K4me3, H3K27ac and CTCF signal, the cCRE class strip, and the four spacers with their offsets and knockdown depths.
 
 **Software.** Analyses used Python 3.12 (pandas, numpy, scipy, statsmodels, pyranges, pyBigWig, pyfaidx), with R 4.3.3 to read the deposited objects. Every join between tables was made on the 20-nucleotide spacer, never on the g1–g4 label, because those labels are assigned by alphabetical spacer order within target, independently per modality.
 
@@ -56,33 +56,33 @@ Pooling assumes the guides are replicates, and we considered three ways that can
 
 ![fig](fig/fig03_knockdown_per_guide.png)
 
-**Figure 3.** Target knockdown per guide for all sixteen four-guide targets. Thin bars, 95% cell bootstrap; thick bars, guide cells only; lines above, guide pairs at the same genomic site. The dotted line is the 5% misassignment floor [7]. Labels beneath each gene give the Cochran's Q verdict.
+**Figure 3.** Target knockdown per guide, sixteen targets. Thin bars, 95% cell bootstrap; thick bars, guide cells only; lines above, same-site pairs; dotted line, the 5% misassignment floor [7]. Labels give the Cochran's Q verdict.
 
 **Precision is the binding constraint.** Measured against the within-guide floor, 12 of 16 targets have same > 0.75: two samples of one guide already point in almost unrelated directions (Figure 4, Table 2). These are undecidable at this budget, which is emphatically not evidence that their guides agree. Only CTBP1 (same 0.341), RPL29 (0.405), PDHA1 (0.443) and NDUFV2 (0.517) support a per-gene estimate.
 
 ![fig](fig/fig04_precision_excess.png)
 
-**Figure 4.** Precision and excess for all sixteen targets at 60 + 60 cells. **a**, *same*, the disagreement between two cell samples of one guide; grey names are undecidable. **b**, E = *other* − *same* against the common-direction (H-A) simulation range.
+**Figure 4.** Precision and excess at 60 + 60 cells. **a**, *same*; grey names are undecidable. **b**, E against the common-direction (H-A) simulation range.
 
 **Among those four, a median of 13% of the response belongs to the reagent.** The reagent share E/other is 0.7% for RPL29, whose guides are effectively interchangeable, 5.6% for NDUFV2, 20.6% for CTBP1 and 30.9% for PDHA1, a median of 13.1%, so the split is roughly 87% gene and 13% guide, the range across genes doing as much work as the median. The identical measurement applied to CRISPR knockout on the same genes, cells and laboratory — differing only in perturbation chemistry — gives 1.5%, and the external ECCITE-seq panel 1.9% (Figure 5). This comparison was not in the original plan and is the project's strongest evidence, because it converts "guides differ" into "something about CRISPR interference specifically makes guides differ", as one would expect of a reagent that acts by occupancy at a promoter rather than by cutting.
 
 ![fig](fig/fig05_reagent_share.png)
 
-**Figure 5.** Reagent share per gene and across panels. For each decidable target, *same*, *other*, the excess E and the share E/other, with the CRISPRko and ECCITE-seq panels measured identically.
+**Figure 5.** Reagent share per gene and across panels: *same*, *other*, E and E/other for each decidable target, with CRISPRko and ECCITE-seq measured identically.
 
 **Some responses belong to one guide.** At equal cell numbers, seven genes are quiet, five share a response across their guides, and in four a single guide carries a response of its own — COTL1 g2, IFT25 g2, SH3KBP1 g3 and STK24 g2 (Figure 6). The control-versus-control comparison finds no such case, so the asymmetry is not an artefact of the test. In COTL1, three guides silence the gene substantially, yet almost the whole response belongs to g2, which moves 53 genes (23 down, 30 up) while its siblings move at most four (Figure 7).
 
 ![fig](fig/fig06_genes_moved.png)
 
-**Figure 6.** Genes moved by each guide at equal cell number (Wilcoxon, BH q < 0.05, target excluded), with each guide's knockdown beneath the count. The last column is the control-versus-control null, which is zero everywhere.
+**Figure 6.** Genes moved by each guide at equal cell number (Wilcoxon, BH q < 0.05, target excluded), knockdown beneath each count. Last column, the control-versus-control null.
 
 ![fig](fig/fig07_cotl1_private.png)
 
-**Figure 7.** COTL1, per-guide response at N = 795. Top, volcanoes for the four guides and the control-versus-control null; rings mark genes whose promoter carries a site matching this guide with ≤2 (red) or 3 (pink) mismatches. Bottom, every gene passing q < 0.05 in at least one guide. The response is almost entirely g2's.
+**Figure 7.** COTL1 at N = 795. Top, volcanoes per guide and the control null; rings mark promoters matching that guide with ≤2 (red) or 3 (pink) mismatches. Bottom, every gene passing q < 0.05 in any guide.
 
 **Part of that private response is off-target silencing.** The probability that a guide represses a gene whose promoter carries a near-match to its spacer falls steeply with mismatch count (Table 1); the two searches agree closely and we report both. Restricting mismatches to the 12-nucleotide seed next to the PAM [5] sharpens this to 15%, 1.4% and zero. Such sites occur among private decreases about five times more often than expected (11 against 2.2) and never among increases (0 against 3.1), the asymmetry a repressor should produce. The clearest case is COTL1 g2, whose two most significant private decreases, NR6A1 and TTLL12, both carry near-matching promoter sites and recur in three further captures. The residual response of STK24 g2 matches the knockdown signature of its own off-target gene ZFC3H1 in the reference screen [11].
 
-**Table 1.** Share of genes silenced by a guide, by the guide's best match in that gene's promoter. Search A: ≤3 mismatches within ±500 bp. Search B: an independent scan, ≤4 mismatches within ±1 kb, NGG sites only.
+**Table 1.** Share of genes silenced by a guide, by its best match in that gene's promoter. Search A: ≤3 mismatches within ±500 bp. Search B: ≤4 mismatches within ±1 kb, NGG sites only.
 
 | Promoter site of the guide | Search A | Search B |
 |---|---|---|
@@ -98,23 +98,23 @@ Pooling assumes the guides are replicates, and we considered three ways that can
 
 ![fig](fig/fig08_within_gene_features.png)
 
-**Figure 8.** Within-gene feature tests. Mean within-gene Spearman correlation between each chromatin or sequence feature and knockdown depth, against the exact permutation null over all 24 label permutations per gene (grey band, central 95%). No feature leaves the band.
+**Figure 8.** Within-gene feature tests: mean within-gene Spearman correlation with knockdown depth against the exact permutation null (grey band, central 95%).
 
 ![fig](fig/fig09_ctcf_within_gene.png)
 
-**Figure 9.** CTCF signal beneath each guide against that guide's knockdown depth, one panel per gene, four guides each. Axis ranges differ between panels; a narrow range means a small spread.
+**Figure 9.** CTCF signal beneath each guide against its knockdown depth, one panel per gene. Axis ranges differ between panels.
 
 **One positive signal, flagged as exploratory.** The number of enhancers linked to a target's promoter by ENCODE-rE2G [14] correlates with E across the sixteen genes: Spearman ρ = 0.621, p = 0.0103, strengthening to a partial ρ = 0.661, p = 0.0053 after controlling for within-guide repeatability and response magnitude, and below 0.05 in all sixteen leave-one-out subsamples (Figure 10). It is specific to the excess, uncorrelated with same (ρ = 0.048) and response norm (ρ = −0.042), and the conservative rE2G model agrees more weakly (ρ = 0.557, partial 0.641). The caveats belong in the same breath: n = 16, no multiple-testing correction, not monotone at the top — COTL1 has 17 linked enhancers (Figure 11) and an E of only 0.071 — and a binary split is not significant. The duller reading, that enhancer-rich promoters belong to genes intrinsically noisier from cell to cell, is excluded by nothing we did.
 
 ![fig](fig/fig10_enhancers_vs_E.png)
 
-**Figure 10.** ENCODE-rE2G Extended enhancers linked to a target's promoter against the excess disagreement E, across the sixteen four-guide targets. Exploratory, n = 16.
+**Figure 10.** ENCODE-rE2G Extended enhancers linked to a target's promoter against the excess disagreement E. Exploratory, n = 16.
 
 ![fig](fig/fig11_cotl1_locus.png)
 
-**Figure 11.** Locus-scale view of COTL1, the panel's enhancer-richest target, over 10.5 Mb: ENCODE K562 DNase, H3K27ac and CTCF signal, the Hi-C contact domain containing the promoter, and the 17 rE2G-Extended enhancers linked to the gene, with bar height proportional to link score. All four guides sit at the red mark on the promoter.
+**Figure 11.** COTL1 over 10.5 Mb: ENCODE K562 DNase, H3K27ac and CTCF signal, the Hi-C contact domain, and the 17 linked rE2G-Extended enhancers, bar height proportional to link score. The four guides sit at the red mark.
 
-**Table 2.** Per-target decomposition at 60 + 60 cells, ordered by precision. *same* is the disagreement between two cell samples of one guide, *other* between two guides of the gene, E their difference. The reagent share is given only for the four decidable targets (same ≤ 0.75).
+**Table 2.** Per-target decomposition at 60 + 60 cells, ordered by precision. The reagent share is given only for the four decidable targets (same ≤ 0.75).
 
 | Target | Cells | same | other | E | Reagent share |
 |---|---|---|---|---|---|
@@ -159,17 +159,17 @@ Normalisation: y = log(1 + 10⁴·x/L), with L the cell's UMI sum over all 30,28
 
 ![fig](fig/figA1_pdha1_architecture.png)
 
-**Figure A1.** PDHA1, the panel's clearest counterexample to the enhancer reading. **a**, one rE2G enhancer within ±130 kb of the promoter. **b**, the same locus folded: no insulated domain and no other gene's transcription start within 1 kb. **c**, the promoter magnified roughly 400×: all four guides inside one promoter-like element spanning 30 bp, one CpG island, one DNase peak — and knockdown still ranging over 2.8-fold. PDHA1 has almost no regulatory architecture and the second-highest E of the sixteen.
+**Figure A1.** PDHA1, the clearest counterexample to the enhancer reading. **a**, one rE2G enhancer within ±130 kb. **b**, the locus folded: no insulated domain, no other transcription start within 1 kb. **c**, the promoter at ~400×: four guides in one promoter-like element spanning 30 bp — knockdown still ranges 2.8-fold.
 
 ---
 
 ## Author Contributions (CRediT)
 
-**Leonid Klarov.** Conceptualization, Methodology, Software, Formal analysis (statistics), Visualization, Writing – original draft.
+**Leonid Klarov.** Conceptualization, Methodology, Software, Formal analysis (statistics), Investigation, Visualization, Writing – original draft.
 
-**Niranjani Adikessavane.** Formal analysis (chromatin and CTCF), Validation, Visualization (figures).
+**Niranjani Adikessavane.** Formal analysis (chromatin and CTCF), Investigation, Validation, Visualization (figures), Writing – original draft, Writing – review & editing.
 
-Both authors prepared the presentation together.
+The two authors submit separate individual reports; each wrote their own. Both prepared the presentation together.
 
 ## Use of AI tools
 
