@@ -1,0 +1,148 @@
+# One gene, four guides: how much of a CRISPRi Perturb-seq response belongs to the gene, and how much to the guide RNA?
+
+**Leonid Klarov, Niranjani Adikessavane**
+
+Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Abu Dhabi, UAE
+
+CBIO7102 course project — final report
+
+---
+
+## Abstract
+
+Perturb-seq screens pool the cells of several guide RNAs per gene into one "gene response", and these pooled profiles now train virtual-cell models. We asked how much of such a response is shared by all guides of a gene and how much belongs to one guide, judged not against zero but against how well a guide reproduces itself. Using a K562 day-14 CRISPRi screen of 16 genes × 4 guides, we built each guide's response as a 50-vector of Hallmark programme scores and defined the excess disagreement E as the distance between two guides of a gene minus that between two disjoint cell samples of one guide. Within a gene the four guides span a median of only 32.5 bp, yet in 9 of 16 genes they silence the target to measurably different depths, and in 4 of 16 one guide carries a transcriptional response its siblings do not. Part of that private response is off-target silencing at promoters that nearly match the spacer. Among the four targets strong enough to estimate, a median of 13% of the between-guide distance is reagent rather than sampling noise, against 1.5% for CRISPR knockout on the same genes and cells and 1.9% on an external ECCITE-seq panel, so the effect is specific to interference. Nine chromatin features tested by exact within-gene permutation, CTCF included, all fail to say which guide differs. A gene label built from one guide therefore carries a reagent component that is unpredictable in advance and does not shrink with more cells.
+
+---
+
+## Introduction
+
+Perturb-seq silences one gene per cell and reads the whole transcriptome of that cell. In CRISPR interference, a catalytically dead Cas9 fused to a KRAB repressor is led to a gene's transcription start by a 20-nucleotide guide RNA, where it recruits KAP1 and SETDB1 and closes the chromatin. Because any single guide may be weak or may bind where it was not designed to, screens use several guides per gene and pool their cells into one profile. Those profiles are now training data for models that predict perturbation effects, and the motivating observation for this project is that such models have not beaten simple additive linear baselines, which suggests the bottleneck may lie in the training data rather than the architecture.
+
+Pooling assumes the guides are replicates, and we considered three ways that can fail. Under H-A all guides push the cell in one direction and differ only in amplitude, so pooling costs amplitude but not identity. Under H-B at least one guide adds a response of its own, for instance through an off-target site in another gene's promoter, so part of what the screen labels the gene's response belongs to the reagent. Under H-C there are too few cells and noise hides which of the two one is looking at. Unlike studies of guide concordance, seed-driven off-targets or per-guide variability, we did not ask whether guides agree in absolute terms; we asked how far guides of one gene disagree *relative to how far one guide disagrees with itself*, because only that contrast separates a reagent difference from a measurement limit.
+
+The deliverable is therefore a recommendation about how to build and annotate training data, not a biological claim about any one of the sixteen genes.
+
+---
+
+## Methods
+
+**Data.** We used the day-14 K562 CRISPRi capture of Drepanos et al. (dCas9–ZIM3-KRAB), deposited as Zenodo record 21282294. The object holds 111,899 cells and 95 guide labels, of which 85 target a gene and 10 are intergenic controls contributing 15,188 cells. Sixteen targets carry four distinct spacers each; the rest carry three or one and were excluded from all four-guide analyses. We kept the authors' quality control and guide assignments, since raw guide counts are not distributed. For comparison we used the CRISPR knockout capture from the same deposit — same genes, cells and laboratory — and an external ECCITE-seq panel from Jiang et al. (Zenodo 10520190).
+
+**Representation.** For each cell we computed y = log(1 + 10⁴·x/L), where x is a gene's unique molecular identifier count and L is that cell's total count over all genes, a rule we fixed once and did not revisit. A programme score is the mean of y over the measurable members of one of the 50 MSigDB Hallmark sets — measurable meaning detected in at least 1% of control cells — with the target gene removed from every programme so the knockdown cannot enter its own readout. A guide's response is the 50-vector of standardised effect sizes, each the guide's mean minus the control mean in units of control-cell standard deviation. We split the intergenic control cells into three disjoint pools — calibration, construction and evaluation — stratified within each of the ten control guides, so that each pool carries essentially the same guide composition. One partition, fixed by seed, served every comparison in both modalities.
+
+**Target knockdown.** We report knockdown as log2 of the ratio of means, taking the mean of normalised expression *before* the logarithm, because most cells carry zero counts for a sparsely detected target and averaging logged values would be dominated by those zeros. Alongside each value we recorded the detection fraction, the share of a guide's cells with a non-zero target count. On this scale, 5% of the control level (log2 = −4.32) is the misassignment floor: if a fraction f of the cells labelled with a guide were never actually silenced, the measured mean cannot fall below f times control however complete the silencing, so differences below that line are not interpretable.
+
+**Precision-relative disagreement.** This is the project's central measurement and its main methodological development beyond the original plan. For each guide we drew 120 cells without replacement and split them into a 60-cell construction sample and a disjoint 60-cell reference sample, repeating this 100 times. Distance is d = 1 − cos θ, which measures *composition* and is deliberately blind to overall strength. We then defined **same** as d within one guide, between its two cell samples; **other** as d between guides of the same gene; and **E = other − same**, the excess that survives once sampling noise is subtracted. Raw *other* confounds a genuine reagent difference with how precisely each guide happened to be measured, which is why we report E. A target is **decidable** if same ≤ 0.75, and the **reagent share** is E/other, the fraction of the between-guide distance that is not noise.
+
+**Guide-level analyses.** Heterogeneity of knockdown across a gene's four guides was tested with Cochran's Q, which asks whether four estimates are consistent with a single true value given their standard errors; a non-significant Q is therefore an absence of evidence, not evidence of equality. For the transcriptome, guides of one gene were subsampled to equal cell number and tested with a Wilcoxon test against depth-matched controls at Benjamini–Hochberg q < 0.05, with a control-versus-control comparison as a null; a gene moved by one guide only is called private. Off-target sites were sought by two independent searches of hg38 promoters for near-matches of every spacer, each with shuffled spacers as a null.
+
+**Chromatin features.** We mapped all 95 spacers against GRCh38 (Ensembl 113) by exact matching with PAM checking, and for each guide extracted DNase, ATAC, H3K4me3, H3K27ac and CTCF signal from ENCODE K562 tracks, spacer GC, local GC in a ±250 bp window, CpG observed-over-expected, and offset from the design transcription start. Because the question is why the guides *of one gene* differ, every feature was tested by **exact within-gene permutation** over all 24 label permutations per gene, with Holm correction across features. Between-gene estimators do not answer this question: an earlier random-intercept model appeared to show local GC predicting knockdown, but such a model blends within- and between-gene contrast and there is roughly seven times more GC variation between genes than within, so that result was withdrawn and is not reported here.
+
+**Software.** Analyses used Python 3.12 (pandas, numpy, scipy, statsmodels, pyranges, pyBigWig, pyfaidx), with R 4.3.3 to read the deposited objects. Every join between tables was made on the 20-nucleotide spacer and never on the g1–g4 label, because those labels are assigned by alphabetical spacer order within target, independently per modality, so they are not comparable across modalities.
+
+---
+
+## Results
+
+**The frozen representation reproduces, and agrees with the authors' own analysis.** Rebuilding from the raw object returned every deterministic count exactly. Against the authors' independent SCEPTRE differential-expression results we obtained Pearson r = 0.910 over 1,000,026 spacer-by-gene pairs, rising to r = 0.992 on the 11,877 pairs SCEPTRE calls significant, with per-guide r between 0.871 and 0.968 across all 85 targeting guides. All 95 spacers map uniquely and NGG-adjacently to the genome. Rebuilding the agreement measurement in four further programme spaces — Reactome, GO biological process, transcription-factor targets and random gene sets of matched size — reproduced the Hallmark values to a maximum absolute difference in E of 2.9 × 10⁻⁷, so the choice of basis does not drive what follows.
+
+**The four guides of a gene are neighbours, not independent probes.** Across the sixteen four-guide targets the median distance from a gene's first guide to its last is 32.5 bp; the widest set, COTL1, spans 189 bp. Of the 114 within-target pairs, 57 have overlapping protospacers and 11 are single-nucleotide frame shifts. This follows from a design programme that places guides in a narrow window just downstream of the transcription start, and it makes the disagreement reported below more surprising rather than less.
+
+**Guides of one gene silence it to different depths.** In 9 of 16 genes the four guides differ by more than measurement noise, with a median spread of 1.49 log2 across all sixteen. COTL1 is the clearest case: g1 leaves 77% of the transcript, a reduction of about a quarter, while its siblings leave 8% to 16%. The genes that are not called are not genes whose guides agree; they are genes we could not resolve. Detection of the target in control cells ranges from 2% to 82%, and every unresolved gene sits at the low end — SPAG7's guides span 2.74 log2, nearly sevenfold, and are still not called, because its target is seen in 2% of cells.
+
+**Precision is the binding constraint.** Measured against the within-guide floor, 12 of the 16 targets have same > 0.75: two samples of a single guide already point in almost unrelated directions. These are undecidable at this cell budget, which is emphatically not evidence that their guides agree. Only four targets — CTBP1 (same 0.341), RPL29 (0.405), PDHA1 (0.443) and NDUFV2 (0.517) — support a per-gene estimate.
+
+**Among those four, a median of 13% of the response belongs to the reagent.** The reagent share E/other is 0.7% for RPL29, whose guides are effectively interchangeable, 5.6% for NDUFV2, 20.6% for CTBP1 and 30.9% for PDHA1, giving a median of 13.1%, so we describe the split as roughly 87% gene and 13% guide, with the range across genes doing as much work as the median. The identical measurement applied to CRISPR knockout on the same genes, cells and laboratory — differing only in perturbation chemistry — gives 1.5%, and the external ECCITE-seq panel 1.9%. This comparison was not in the original plan and is the project's strongest single piece of evidence, because it converts "guides differ" into "something about CRISPR interference specifically makes guides differ", as one would expect of a reagent that acts by occupancy at a promoter rather than by cutting.
+
+**Some responses belong to one guide.** At equal cell numbers, seven genes are transcriptionally quiet, five share a response across their guides, and in four a single guide carries a response of its own — COTL1 g2, IFT25 g2, SH3KBP1 g3 and STK24 g2. The control-versus-control comparison finds no such case anywhere, so the asymmetry is not an artefact of the test. In COTL1, three guides silence the gene substantially, yet almost the whole transcriptional response belongs to g2, which moves 53 genes (23 down, 30 up) while its siblings move at most four.
+
+**Part of that private response is off-target silencing.** The probability that a guide represses a gene whose promoter carries a near-match to its spacer falls steeply with mismatch count, from roughly 40% at two or fewer to 3.5% at three and 0.4% where no site exists; the two independent searches give 43% (13 of 30) and 36% (13 of 36) at the permissive threshold, and we report both rather than choosing. Restricting mismatches to the 12-nucleotide seed next to the PAM sharpens this to 15%, 1.4% and zero. Such sites occur among private decreases about five times more often than expected (11 against 2.2) and never among increases (0 against 3.1), exactly the asymmetry a repressor should produce. The clearest case is COTL1 g2, whose two most significant private decreases, NR6A1 and TTLL12, both carry near-matching promoter sites — TTLL12 at 18 of 20 positions — and recur in three further captures. The residual response of STK24 g2 matches the knockdown signature of one of its own off-target genes, ZFC3H1.
+
+**Nothing we measured predicts which guide differs.** Nine chromatin and sequence features tested by exact within-gene permutation over all 24 label permutations per gene gave no evidence of any association with knockdown depth: the smallest nominal p was 0.202 for ATAC, every Holm-adjusted p was 1.0, and the mean within-gene rank correlation for CTCF was 0.000. Distance to the transcription start and the designer's own score likewise fail (ρ = −0.13 and −0.16, Holm p = 0.92), not for want of power, since the same test detects a planted within-gene correlation of 0.7 with probability 0.98. CTCF deserves separate mention as the one feature with a published mechanism behind it. A conservative CTCF peak falls in the mapping window for only 4 of 16 genes, and a spacer lies inside a called CTCF region for only 4 guides of 64, all at EPB41L2 — yet CTCF is not rare nearby, with 2 to 15 regions within ±100 kb of every target, so it is simply not where the guides sit. Ranking the four guides of a gene by the continuous CTCF signal beneath the spacer gives a mean within-gene correlation with knockdown depth of ρ = +0.41 over the nine genes that qualify, nominal p = 0.033, which becomes 0.065 after correction for the two tests specified in advance and so misses our pre-set threshold. Even that hint is uninterpretable, because in 6 of those 9 genes the CTCF signal under a guide is nearly the same variable as the guide's position, |ρ| ≥ 0.77. No guide disrupts CTCF itself either: across three readouts — CTCF mRNA, the shift in its known targets, and resemblance to a published CTCF knockdown — none of the 64 guides stands out from 64 randomly drawn control groups analysed identically, though CTCF mRNA is seen in only 16% of cells, so "not seen" is not "not there".
+
+**One positive signal, flagged as exploratory.** The number of enhancers linked to a target's promoter by ENCODE-rE2G correlates with E across the sixteen genes: Spearman ρ = 0.621, p = 0.0103, strengthening to a partial ρ = 0.661, p = 0.0053 after controlling for within-guide repeatability and response magnitude, and staying below 0.05 in all sixteen leave-one-out subsamples. It is specific to the excess rather than to the measurement, being uncorrelated with same (ρ = 0.048) and with response norm (ρ = −0.042), and the conservative rE2G model agrees slightly more weakly (ρ = 0.557, partial 0.641). The caveats belong in the same breath: n = 16, no multiple-testing correction, not monotone at the top — COTL1 has 17 linked enhancers and an E of only 0.071 — and a binary zero-versus-non-zero split is not significant. The duller reading, that enhancer-rich promoters belong to genes that are intrinsically noisier from cell to cell, is excluded by nothing we did.
+
+---
+
+## Discussion
+
+The result we would defend is the contrast, not the headline percentage. Thirteen percent sounds small, and would be easy to dismiss but for three properties. Nothing we measured predicts it, so the reliable guide cannot be chosen in advance. It is not a dose effect: knockdown depth and response composition are separate axes, and the pairs differing most in depth are not those differing most in response. And it does not shrink with more cells, because it is not noise — that is precisely what subtracting the within-guide floor establishes. For a label built from a single guide, it is a floor on the error.
+
+Four limitations bound every statement above. Twelve of sixteen targets are undecidable at this budget, so the per-gene figures rest on four genes, and the panel is too small for the enhancer result to carry weight. Resampled cells, splits and guides are not biological replicates: one culture, one timepoint, one laboratory, and no conclusion here is protected against that. The four guides of a gene are not independent reagents to begin with — half the within-target pairs overlap in sequence — so this design probably *understates* how far genuinely independent guides would disagree. And the day-14 object carries too little metadata to test for population structure, which makes batch an untestable rather than an excluded explanation.
+
+The next steps follow from these. Ruling out the intrinsic-noise reading of the enhancer correlation needs only control-cell variance; testing population structure needs the day-7 and day-10 captures, already public. The modelling step the project points toward is a location-scale model in which each guide's response is drawn with a within-gene variance that is itself a function of the gene's regulatory architecture, so per-gene reliability becomes a weight on the training label.
+
+---
+
+## Conclusion
+
+Guides of one gene are not replicates. They silence to different depths in 9 of 16 genes, and in 4 of 16 one guide carries a transcriptional response its siblings do not, part of it off-target silencing at near-matching promoters. Where the response is strong enough to measure, a median of 13% of the between-guide distance is reagent rather than noise, against 1.5% for knockout and 1.9% on an external panel. No sequence or chromatin feature we tested predicts which guide will differ. Our recommendation for building training data is therefore not to select guides by genomic context, for which these data give no basis, but to report per-guide responses alongside the pooled label, annotate each gene with its within-guide repeatability, and flag the outlier guide rather than averaging it away.
+
+---
+
+## Figures
+
+**Figure 1.** CRISPRi mechanism and the three hypotheses (H-A, H-B, H-C). *(Schematic prepared for the presentation; not reproduced here.)*
+
+**Figure 2.** Position of the 64 guides relative to the design transcription start, coloured by knockdown depth. *(Leonid Klarov's notebook — figure not available to this draft.)*
+
+**Figure 3.** Target knockdown per guide for all 16 genes, with 95% intervals, Cochran's Q calls and control-cell detection fraction. *(Leonid Klarov's notebook — figure not available to this draft.)*
+
+**Figure 4.** Genes moved by each guide at equal cell number, and the COTL1 g2 volcano with near-matching promoter sites marked. *(Leonid Klarov's notebook — figure not available to this draft.)*
+
+![Figure 5](fig/fig5_reagent_share.png)
+
+**Figure 5.** Reagent share per gene and across panels. For each decidable target, *same*, *other* and the excess E, and the share E/other, with the CRISPRko and ECCITE-seq panels measured identically. Source: `results/chromatin/fig_reagent_share.png`.
+
+![Figure 6](fig/fig6_within_gene_features.png)
+
+**Figure 6.** Within-gene feature tests. Mean within-gene rank correlation between each chromatin or sequence feature and knockdown depth, against the exact permutation null over all 24 label permutations per gene. Source: `results/chromatin/fig_within_gene_features.png`.
+
+![Figure 7](fig/fig7_enhancers_vs_disagreement.png)
+
+**Figure 7.** Number of ENCODE-rE2G Extended enhancers linked to a target's promoter against the excess disagreement E, across the sixteen four-guide targets. Exploratory, n = 16. Source: `results/chromatin/fig_enhancers_vs_disagreement.png`.
+
+![Figure 8](fig/fig8_ctcf_within_gene.png)
+
+**Figure 8.** CTCF signal beneath each guide against that guide's knockdown depth, one panel per gene, four guides each. The within-gene correlations average ρ = +0.41 over the nine qualifying genes. Source: notebook `notebooks/01_11_ctcf_context.ipynb`.
+
+---
+
+## Author Contributions (CRediT)
+
+**Leonid Klarov.** Conceptualization, Methodology, Software, Formal analysis (statistics), Visualization, Writing – original draft.
+
+**Niranjani Adikessavane.** Formal analysis (chromatin and CTCF), Validation, Visualization (figures).
+
+Both authors prepared the presentation together.
+
+## Use of AI tools
+
+We used Claude Opus 5.5 to help write analysis code and ChatGPT to search for relevant literature, including recent papers. AI tools also helped draft and edit the report, prepare figures and check calculations.
+
+## Data availability
+
+Primary screen (Zenodo 21282294), additional captures (Zenodo 20722064) and Jiang et al. (Zenodo 10520190).
+
+## Code availability
+
+https://github.com/niranjani04/crispri-perturbseq-chromatin
+
+The repository holds the frozen-representation export, the per-guide response and agreement pipelines, the chromatin feature extraction and the notebooks for the chromatin and CTCF analyses, with a pinned environment manifest. *Note for completeness: the guide-transfer and common-direction notebooks read precomputed run directories produced by a helper package that is not distributed with the repository, so those two steps cannot currently be re-executed from the deposited data alone, although their saved outputs were independently cross-checked to a maximum error of 3.8 × 10⁻¹⁵ over 896,000 comparisons.*
+
+## References
+
+1. Drepanos, L. *et al.* Direct comparison of CRISPR knockout and interference with Perturb-seq. *bioRxiv* (2026). doi:10.64898/2026.07.04.736492
+2. Dixit, A. *et al.* Perturb-Seq: dissecting molecular circuits with scalable single-cell RNA profiling of pooled genetic screens. *Cell* **167**, 1853–1866 (2016).
+3. Adamson, B. *et al.* A multiplexed single-cell CRISPR screening platform. *Cell* **167**, 1867–1882 (2016).
+4. Gilbert, L. A. *et al.* Genome-scale CRISPR-mediated control of gene repression and activation. *Cell* **159**, 647–661 (2014).
+5. Hartman, A. *et al.* Systematic identification of seed-driven off-target effects in Perturb-seq experiments. *bioRxiv* (2026). doi:10.64898/2026.03.27.714658
+6. Jiang, L. *et al.* Systematic reconstruction of molecular pathway signatures using scalable single-cell perturbation screens. *Nat. Cell Biol.* (2025).
+7. Jost, M. *et al.* Titrating gene expression using libraries of systematically attenuated CRISPR guide RNAs. *Nat. Biotechnol.* **38**, 355–364 (2020).
+8. Liberzon, A. *et al.* The Molecular Signatures Database hallmark gene set collection. *Cell Syst.* **1**, 417–425 (2015).
+9. Niu, Z. *et al.* PerturbPlan: an analytical framework for designing Perturb-seq experiments. *bioRxiv* (2026). doi:10.64898/2026.05.22.727199
+10. Papalexi, E. *et al.* Characterizing the molecular regulation of inhibitory immune checkpoints with multimodal single-cell screens. *Nat. Genet.* **53**, 322–331 (2021).
+11. Replogle, J. M. *et al.* Mapping information-rich genotype–phenotype landscapes with genome-scale Perturb-seq. *Cell* **185**, 2559–2575 (2022).
+12. Ahlmann-Eltze, C., Huber, W. & Anders, S. Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. *Nat. Methods* (2025).
+13. ENCODE Project Consortium. An integrated encyclopedia of DNA elements in the human genome. *Nature* **489**, 57–74 (2012).
+14. Gschwind, A. R. *et al.* An encyclopedia of enhancer-gene regulatory interactions in the human genome. *bioRxiv* (2023).

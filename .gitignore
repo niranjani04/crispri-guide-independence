@@ -29,3 +29,6 @@ __pycache__/
 *.part
 .DS_Store
 Thumbs.db
+
+# Staging directory for file transfers off the cluster (duplicates results/)
+/share/
