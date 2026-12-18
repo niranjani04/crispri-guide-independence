@@ -50,7 +50,7 @@ The reagent share E/other is 0.7% for RPL29, 5.6% for NDUFV2, 20.6% for CTBP1 an
 
 ### It does not shrink with more cells
 
-Doubling the budget to 120 + 120 lowers the within-guide floor, as it must — CTBP1 0.341 to 0.219, PDHA1 0.443 to 0.288 — but leaves E where it was or larger, so the reagent share grows rather than falls: PDHA1 31% to 48%, the median over decidable targets 13% to 20% (Figure 6). Budget cuts the other way too: the frame-shift comparison, asking whether two guides one base apart agree better than two distinct ones, is null at 60 cells but favours the near-identical guide in 7 of 7 genes at 120 (sign test p = 0.016). Agreement metrics are functions of cell count as much as of reagents.
+Doubling the budget to 120 + 120 lowers the within-guide floor, as it must — CTBP1 0.341 to 0.219, PDHA1 0.443 to 0.288 — but leaves E where it was or larger, so the reagent share grows rather than falls: PDHA1 31% to 46%, the median over decidable targets 13% to 20% (Figure 6). Budget cuts the other way too: the frame-shift comparison, asking whether two guides one base apart agree better than two distinct ones, is null at 60 cells but favours the near-identical guide in 7 of 7 genes at 120 (sign test p = 0.016). Agreement metrics are functions of cell count as much as of reagents.
 
 ### Some responses belong to one guide
 

@@ -68,7 +68,7 @@ Pooling assumes the guides are replicates, and three things can go wrong (Figure
 
 **Figure 5.** Reagent share per gene and across panels: *same*, *other*, E and E/other for each decidable target, with CRISPRko and ECCITE-seq measured identically.
 
-**It does not shrink with more cells.** Doubling the budget to 120 + 120 lowers the noise floor, as it must — CTBP1 0.341 to 0.219, PDHA1 0.443 to 0.288 — but leaves E where it was or larger, so the reagent share grows rather than falls: PDHA1 31% to 48%, the median over decidable targets 13% to 20% (Figure 6). This is what separates a reagent difference from a measurement limit, and our clearest evidence that the residual is not noise. Budget cuts the other way too: the frame-shift comparison is null at 60 cells but favours the near-identical guide in 7 of 7 genes at 120 (sign test p = 0.016). Agreement metrics are functions of cell count as much as of reagents.
+**It does not shrink with more cells.** Doubling the budget to 120 + 120 lowers the noise floor, as it must — CTBP1 0.341 to 0.219, PDHA1 0.443 to 0.288 — but leaves E where it was or larger, so the reagent share grows rather than falls: PDHA1 31% to 46%, the median over decidable targets 13% to 20% (Figure 6). This is what separates a reagent difference from a measurement limit, and our clearest evidence that the residual is not noise. Budget cuts the other way too: the frame-shift comparison is null at 60 cells but favours the near-identical guide in 7 of 7 genes at 120 (sign test p = 0.016). Agreement metrics are functions of cell count as much as of reagents.
 
 ![fig](fig/fig12_budget.png)
 

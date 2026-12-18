@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Re-derive every headline number from the committed tables before publishing.
+# A failure blocks the push. To override once: git push --no-verify
+set -u
+root="$(git rev-parse --show-toplevel)"
+py="$root/envs/chromatin-venv/bin/python"
+[ -x "$py" ] || py=python3
+
+echo "pre-push: checking that the reports still reproduce..."
+if ! out="$("$py" "$root/scripts/check_reproducibility.py" 2>&1)"; then
+    echo "$out" | sed -n '/FAIL/,$p'
+    echo
+    echo "pre-push: BLOCKED. A number in the reports no longer re-derives from the"
+    echo "tables. Fix the report or the table, or push with --no-verify if you are"
+    echo "deliberately publishing work in progress."
+    exit 1
+fi
+echo "pre-push: $(echo "$out" | grep -o '^[0-9]* checks passed.*')"
+
+for f in docs/final_report.md docs/final_report_star.md; do
+    [ -f "$root/$f" ] || continue
+    n="$("$py" "$root/scripts/docs/wordcount.py" "$root/$f" | cut -f1)"
+    if [ "$n" -gt 3000 ]; then
+        echo "pre-push: BLOCKED. $f is $n words, over the 3,000 limit."
+        exit 1
+    fi
+    echo "pre-push: $f is $n words"
+done
+exit 0
