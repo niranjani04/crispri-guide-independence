@@ -27,6 +27,12 @@ import pandas as pd
 
 ROOT_DEFAULT = "/l/users/n.adikessavane/projects/crispri_perturbseq"
 RE2G = {"re2g": "ENCFF976OKL.bed.gz", "re2g_ext": "ENCFF269DKY.bed.gz"}
+
+# ENCODE-rE2G is built on an older GENCODE, so two of our target labels are not the
+# symbol the links file uses. Without this map their links are silently dropped and
+# the gene looks enhancer-free. Verified by locating each TargetGeneTSS within 3 kb
+# of the target's own TSS: IFT25 -> HSPB11 (ENSG00000081870), MOSMO -> C16orf52.
+GENE_ALIASES = {"IFT25": "HSPB11", "MOSMO": "C16orf52"}
 DOMAINS = "ENCFF126GED.bedpe.gz"
 LOOPS = "ENCFF256ZMD.bedpe.gz"
 
@@ -68,6 +74,8 @@ def read_re2g(path, wanted_genes, report, tag):
     df["link_score"] = (pd.to_numeric(df.iloc[:, score_idx], errors="coerce")
                         if score_idx is not None else np.nan)
     df["is_self_promoter"] = df["isSelfPromoter"].astype(str).str.upper().isin(["TRUE", "1"])
+    back = {v: k for k, v in GENE_ALIASES.items()}
+    df["TargetGene"] = df["TargetGene"].replace(back)
     report.append(f"{tag}: kept {len(df)} links for {df.TargetGene.nunique()} target genes")
     return df
 
@@ -113,7 +121,10 @@ def main():
     genes = sorted(targ.target_gene.dropna().unique())
     report.append(f"targets: {len(genes)} -> {genes}")
 
-    links = {k: read_re2g(os.path.join(enc, v), set(genes), report, k) for k, v in RE2G.items()}
+    wanted = set(genes) | {GENE_ALIASES[g] for g in genes if g in GENE_ALIASES}
+    for g in sorted(set(genes) & set(GENE_ALIASES)):
+        report.append(f"alias: target {g} is {GENE_ALIASES[g]} in the rE2G links files")
+    links = {k: read_re2g(os.path.join(enc, v), wanted, report, k) for k, v in RE2G.items()}
     doms = read_bedpe_intervals(os.path.join(enc, DOMAINS))
     loops = read_bedpe_intervals(os.path.join(enc, LOOPS))
     report.append(f"contact domains on {len(doms)} chroms; loops on {len(loops)} chroms")

@@ -92,11 +92,15 @@ State the provenance of each input table in the section that uses it.
   random-intercept mixed model, which blends within- and between-gene contrast; there is ~7x more GC
   variation between genes than within. For this project's question only **within-gene estimators**
   are valid. Do not fit a random-intercept model to ask why the guides of one gene differ.
+- **rE2G gene aliases:** ENCODE-rE2G is built on an older GENCODE, so two target labels are not the
+  symbol the links files use: **IFT25 -> HSPB11** and **MOSMO -> C16orf52**. `GENE_ALIASES` in
+  `scripts/chromatin/03_enhancer_architecture.py` handles both; notebook 11 already applied the
+  IFT25 one itself, so rho = 0.621 was never affected.
 - **Cis exposure is target-level:** 9 of 16 targets have all four guides within 1 kb of another
   gene's TSS, all-or-none in 25 of 25 targets, so it cancels in the agreement metric (0.063 exposed
   vs 0.071 unexposed, p = 0.68). It is label noise invisible to any concordance check.
-- 77 of 85 guides fall in an ENCODE-rE2G-linked element, and **none** is linked to a gene other than
-  its own label. Enhancer mislabelling is ruled out.
+- 84 of 85 guides fall in an ENCODE-rE2G-linked element, and **none** is linked to a gene other than
+  its own label. Enhancer mislabelling is ruled out. (Was 77 before the gene-alias fix above.)
 - **Exploratory, n = 16:** rE2G-Extended enhancer count vs excess between-guide disagreement E,
   Spearman rho = 0.62, p = 0.010; partial rho = 0.66, p = 0.005 controlling agreement level and
   response size. Specific to the excess. Three mechanisms remain confounded — rule out the boring
@@ -109,5 +113,4 @@ State the provenance of each input table in the section that uses it.
   the one untestable explanation into a testable one.
 - Lift the hg19 K562 MNase track to GRCh38. Nucleosome occupancy is the determinant with the
   strongest published support and the one feature not tested here.
-- `target_enhancer_architecture.csv` was built without the IFT25/HSPB11 alias, so IFT25's enhancer
-  distance columns are blank while its count is 2. Fix on regeneration.
+

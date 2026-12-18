@@ -20,7 +20,7 @@ The four guides of a gene sit a median of 32.5 bp apart. Even so, in 9 of 16 gen
 
 ## Introduction
 
-Perturb-seq silences one gene per cell and sequences that cell's transcriptome [2, 3, 11]. In CRISPR interference a dead Cas9 carrying a KRAB domain is brought to a transcription start site by a 20-nucleotide guide, where it recruits KAP1 and SETDB1 and closes the chromatin [4]. Any one guide can be weak, or can sit somewhere it was not designed for, so screens use several guides per gene and pool the cells into one profile.
+Perturb-seq silences one gene per cell and sequences that cell's transcriptome [2, 3, 11]. In CRISPR interference a dead Cas9 carrying a KRAB domain is brought to a transcription start by a 20-nucleotide guide, where it recruits KAP1 and SETDB1 and closes the chromatin [4]. Any one guide can be weak, or can sit somewhere it was not designed for, so screens use several guides per gene and pool the cells into one profile.
 
 Those profiles have become training data. Deep models built on them still do not beat simple additive linear baselines [12], which points at the data rather than the architecture. Hence the question: if the label says "this is what happens when you silence gene X", how much of it is gene X?
 
@@ -38,13 +38,13 @@ Guide concordance [1], seed-driven off-targets [5] and per-guide variability [9]
 
 ### The four guides of a gene are neighbours
 
-The design programme places guides in a narrow window just downstream of the transcription start, and it shows. Across the sixteen targets the first and last guide of a gene are a median of 32.5 bp apart; COTL1 is widest at 189 bp between the midpoints of its outermost protospacers; measured between their offsets from the design transcription start it is 203 bp. Of 114 within-target pairs, 57 overlap in sequence and 11 are single-base frame shifts. PDHA1 is typical: four guides inside one promoter-like element, 30 bp end to end (Figure 2). Guides this close are not independent probes, which makes everything below harder to explain away.
+The design programme places guides in a narrow window just downstream of the transcription start, and it shows. Across the sixteen targets the first and last guide of a gene are a median of 32.5 bp apart; COTL1 is widest at 189 bp between the midpoints of its outermost protospacers, 203 bp between their offsets from the design transcription start. Of 114 within-target pairs, 57 overlap in sequence and 11 are single-base frame shifts. PDHA1 is typical: four guides inside one promoter-like element, 30 bp end to end (Figure 2). Guides this close are not independent probes, which makes everything below harder to explain away.
 
 ### Guides of one gene silence it to different depths
 
 In 9 of 16 genes the four guides differ by more than measurement noise. The median spread over all sixteen is 1.49 log2 (Figure 3). COTL1 shows it plainly. Its g1 leaves 76% of the transcript, a cut of about a quarter, while its three siblings leave between 8% and 16%.
 
-The genes that are not called are not genes whose guides agree. They are genes we could not resolve. Target detection in control cells runs from 2% to 82%, and every unresolved gene sits at the bottom of that range. SPAG7's guides span 2.74 log2, close to sevenfold, and still miss the threshold, because its target shows up in 2% of cells.
+The genes not called are not genes whose guides agree; they are genes we could not resolve. Target detection in control cells runs from 2% to 82%, and every unresolved gene sits at the bottom of that range. SPAG7's guides span 2.74 log2, close to sevenfold, and still miss the threshold because its target shows up in 2% of cells.
 
 ### Precision is the binding constraint
 
@@ -58,11 +58,11 @@ Then we ran the identical measurement on CRISPR knockout in the same genes, cell
 
 ### Some responses belong to one guide
 
-Hold cell number equal across a gene's guides and seven genes turn out quiet, five share a response, and four have one guide carrying a response of its own: COTL1 g2, IFT25 g2, SH3KBP1 g3, STK24 g2 (Figure 6). Control cells against control cells produce no such case, so this is not the test misbehaving. Which guides these are, and the promoter matches below, came out of looking at the volcano plots, not a rule set in advance. COTL1 is the extreme: three of its guides silence the gene, yet g2 accounts for nearly the whole response, moving 53 genes against at most four for any sibling (Figure 7).
+Hold cell number equal across a gene's guides and seven genes turn out quiet, five share a response, and four have one guide carrying a response of its own: COTL1 g2, IFT25 g2, SH3KBP1 g3, STK24 g2 (Figure 6). Control cells against control cells produce no such case, so this is not the test misbehaving. Which guides these are, and the promoter matches below, came out of the volcano plots, not a rule set in advance. COTL1 is the extreme: three of its guides silence the gene, yet g2 accounts for nearly the whole response, moving 53 genes against at most four for any sibling (Figure 7).
 
 ### Part of that private response is off-target silencing
 
-A guide represses a gene whose promoter nearly matches its spacer far more often than chance, and the probability drops steeply as mismatches accumulate (Table 1); the two searches agree closely. Counting mismatches only in the 12-nucleotide seed next to the PAM [5] sharpens it to 15%, 1.4% and zero.
+A guide represses a gene whose promoter nearly matches its spacer far more often than chance, and the probability drops steeply as mismatches accumulate (Table 1); the two searches agree. Counting mismatches only in the 12-nucleotide seed next to the PAM [5] sharpens it to 15%, 1.4% and zero.
 
 These sites turn up among private decreases about five times more often than expected, 11 against 2.2, and never among increases, 0 against 3.1, which is how a repressor should behave. COTL1 g2 is the clean example: its two strongest private decreases, NR6A1 and TTLL12, both carry near-matching promoter sites and both recur in three further captures. What remains of STK24 g2's response matches the knockdown signature of ZFC3H1, one of its own off-target genes, in the reference screen [11].
 
@@ -137,7 +137,7 @@ So the recommendation is not to pick guides by genomic context, for which these 
 
 **Materials availability.** No new reagents were generated.
 
-**Data and code availability.** All primary data are public and listed above. All analysis code is at https://github.com/niranjani04/crispri-perturbseq-chromatin, with a pinned environment manifest, a download script covering every input, and the chromatin and CTCF notebooks. Two steps cannot currently be re-run from the deposited data alone: the guide-transfer and common-direction notebooks read precomputed run directories written by a helper package not distributed with the repository. Their saved outputs were cross-checked independently to a maximum error of 3.8 × 10⁻¹⁵ over 896,000 comparisons. The statistical half of the project is maintained separately by L.K. at https://github.com/eizorerad/one-gene-four-guides.
+**Data and code availability.** All primary data are public and listed above. Analysis code is at https://github.com/niranjani04/crispri-perturbseq-chromatin, with a pinned environment manifest, a download script for every input, and the chromatin and CTCF notebooks; the statistical half of the project is at https://github.com/eizorerad/one-gene-four-guides. Two steps cannot be re-run from the deposited data alone: the guide-transfer and common-direction notebooks read precomputed run directories written by a helper package not distributed with the repository. Their saved outputs were cross-checked to a maximum error of 3.8 × 10⁻¹⁵ over 896,000 comparisons.
 
 ### Method details
 
@@ -282,5 +282,5 @@ https://github.com/niranjani04/crispri-perturbseq-chromatin
 10. Papalexi, E. *et al.* Characterizing the molecular regulation of inhibitory immune checkpoints with multimodal single-cell screens. *Nat. Genet.* **53**, 322–331 (2021). doi:10.1038/s41588-021-00778-2
 11. Replogle, J. M. *et al.* Mapping information-rich genotype–phenotype landscapes with genome-scale Perturb-seq. *Cell* **185**, 2559–2575 (2022). doi:10.1016/j.cell.2022.05.013
 12. Ahlmann-Eltze, C., Huber, W. & Anders, S. Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. *Nat. Methods* **22**, 1657–1661 (2025). doi:10.1038/s41592-025-02772-6
-13. ENCODE Project Consortium. An integrated encyclopedia of DNA elements in the human genome. *Nature* **489**, 57–74 (2012). doi:10.1038/nature11247
+13. ENCODE Project Consortium, Moore, J. E., Purcaro, M. J., Pratt, H. E. *et al.* Expanded encyclopaedias of DNA elements in the human and mouse genomes. *Nature* **583**, 699–710 (2020). doi:10.1038/s41586-020-2493-4
 14. Gschwind, A. R. *et al.* An encyclopedia of human enhancer-gene regulatory interactions. *Nature* **657**, 179–190 (2026). doi:10.1038/s41586-026-10781-4

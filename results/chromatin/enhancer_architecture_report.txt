@@ -1,7 +1,9 @@
 targets: 25 -> ['AKT2', 'CNIH4', 'COTL1', 'CTBP1', 'DCAF13', 'EPB41L2', 'ETHE1', 'GNG5', 'IFT25', 'MGAT4B', 'MOSMO', 'MPG', 'NAMPT', 'NDUFV2', 'OGFOD1', 'PDHA1', 'PYGB', 'RPL29', 'RPL9', 'SH3KBP1', 'SPAG7', 'STK24', 'TMED4', 'TMSB10', 'UBE2E1']
+alias: target IFT25 is HSPB11 in the rE2G links files
+alias: target MOSMO is C16orf52 in the rE2G links files
 re2g: 19 columns; score column = Score
-re2g: kept 100 links for 23 target genes
+re2g: kept 108 links for 25 target genes
 re2g_ext: 56 columns; score column = Score
-re2g_ext: kept 160 links for 23 target genes
+re2g_ext: kept 165 links for 25 target genes
 contact domains on 23 chroms; loops on 23 chroms
-guide-containing elements: 77 guides fall in a linked element; 0 of them are linked to a gene OTHER than their label (0 distinct other genes)
+guide-containing elements: 84 guides fall in a linked element; 0 of them are linked to a gene OTHER than their label (0 distinct other genes)
