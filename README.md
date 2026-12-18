@@ -9,6 +9,8 @@ Niranjani Adikessavane and Leonid Klarov · CBIO7102, Molecular Biology · MBZUA
 [Mid-semester report](docs/midsem_report.pdf) ·
 [Companion repository](https://github.com/eizorerad/one-gene-four-guides)
 
+![Graphical abstract](docs/graphical_abstract.png)
+
 This repository holds the chromatin half of a two-part project: guide mapping, chromatin and
 transcription-factor annotation at every spacer, the within-gene feature tests, and the
 enhancer architecture of each target locus. The statistical half — the pooling comparison,
