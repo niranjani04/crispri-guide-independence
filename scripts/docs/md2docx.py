@@ -307,7 +307,7 @@ def convert(src, dst):
     border = '<w:bottom w:val="single" w:sz="6" w:space="24" w:color="777777"/>'
     sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
             '<w:pgSz w:w="11906" w:h="16838"/>'
-            '<w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" '
+            '<w:pgMar w:top="1304" w:right="1418" w:bottom="1304" w:left="1418" '
             'w:header="709" w:footer="709" w:gutter="0"/>'
             '<w:pgBorders w:offsetFrom="page" w:display="allPages" w:zOrder="front">'
             + border.replace('w:bottom', 'w:top')
