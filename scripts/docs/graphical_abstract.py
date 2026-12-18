@@ -36,11 +36,11 @@ matplotlib.rcParams.update({
 
 INK, GREY, FAINT = "#1A1A1A", "#5A5A5A", "#9A9A9A"
 BLUE, RED = "#1F5FA9", "#C0392B"
-LBLUE, LRED, BAND = "#D6E4F5", "#FADBD8", "#F2F2F2"
-WSAME, WOTHER = "#ECECEC", "#C4C4C4"   # the two wedges of (b)
-# Red and blue are reserved for CRISPRi and CRISPR knockout. Knockdown in
-# (a) is a quantity, not a category, so it gets a neutral ramp.
-CMAP = LinearSegmentedColormap.from_list("kd", ["#F5F5F5", "#9A9A9A", "#262626"])
+BAND = "#F2F2F2"
+WSAME, WOTHER = "#FBDEDA", "#F2B8AE"   # the two wedges of (b)
+# Blue means CRISPR knockout and nothing else. Panels (a) and (b) are all
+# CRISPRi, so they stay in the CRISPRi red: darker is deeper, or larger.
+CMAP = LinearSegmentedColormap.from_list("kd", ["#FBE3E0", "#DB6A5B", "#8E2318"])
 
 H, LB, AN = 7, 6, 5          # heading, label, annotation
 
@@ -243,7 +243,7 @@ def main():
     # ---------------------------------------------------------------- (c)
     panel(bg, 0.515, 0.162, 0.455, 0.440, "c", "What belongs to the reagent")
     cx = fig.add_axes([0.632, 0.276, 0.288, 0.234])
-    names = list(dec["target"]) + ["CRISPRko"]
+    names = list(dec["target"]) + ["knockout"]
     vals = list(dec["share"]) + [float(kod["share"].median())]
     cols = [RED] * len(dec) + [BLUE]
     ypos = np.arange(len(names))[::-1]
@@ -257,13 +257,13 @@ def main():
         cx.text(v + 1.0, y, "%.1f" % v, fontsize=AN, color=INK,
                 ha="left", va="center")
     cx.set_yticks(ypos); cx.set_yticklabels(names, fontsize=AN)
-    cx.set_xlim(0, 44); cx.set_xticks([0, 10, 20, 30, 40])
+    cx.set_xlim(0, 38); cx.set_xticks([0, 10, 20, 30])
     cx.tick_params(labelsize=AN, pad=1.5)
     cx.set_xlabel("reagent share, E / other (%)", fontsize=AN, labelpad=1.0)
     for s in ("top", "right"):
         cx.spines[s].set_visible(False)
-    bg.text(0.534, 0.192, "The four targets precise enough to decide, plus\n"
-                          "the same measurement on knockout, the same cells.",
+    bg.text(0.534, 0.192, "The four CRISPRi targets precise enough to decide,\n"
+                          "and the knockout median over its own four.",
             fontsize=AN, color=GREY, ha="left", va="center", linespacing=1.3)
 
     # ---------------------------------------------------------------- key
