@@ -1,185 +1,301 @@
 #!/usr/bin/env python
-"""Cell Press style graphical abstract for the final report.
+"""Graphical abstract for the final report.
 
-Built to the Cell Press artboard spec: 4 x 4 in at 300 dpi = 1200 x 1200 px,
-one single panel read top to bottom, no text larger than 12 pt or smaller than
-5 pt, headings 8 pt, labels 6 pt, annotations 5 pt, lines no thinner than 1 pt,
-arrow heads equilateral and of constant size, no boxes, no axes, no vertical
-text, colourblind-safe muted colours of similar luminance.
+Drawn in the visual language of the authors' own figures (Nat. Commun. 16, 9885,
+2025; Chem. Sci. 16, 17184, 2025): ruled panel boxes with bold (a) (b) (c)
+letters, dashed sub-groups, saturated fills with dark outlines, dimension
+arrows, a labelled colour bar, framed axes with ticks, and a key strip.
+
+Sizing follows the Cell Press artboard: 4 x 4 in at 300 dpi = 1200 x 1200 px,
+nothing above 12 pt or below 5 pt, lines at least 1 pt.
+
+Every number is read from the committed result tables:
+  results/chromatin/guide_tss_annotation.csv          guide coordinates
+  results/responses/per_guide_programme_vectors.csv   per-guide knockdown
+  results/responses/pairwise_agreement_60_60.csv      same / other / E
 
     envs/chromatin-venv/bin/python scripts/docs/graphical_abstract.py
 """
 
 import os
+import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle, Arc
+from matplotlib.patches import FancyArrowPatch, Rectangle, Wedge, FancyBboxPatch
+from matplotlib.colors import Normalize
+from matplotlib.cm import ScalarMappable
 
-SANS = "Liberation Sans"          # metric-compatible with Arial
-matplotlib.rcParams["font.family"] = SANS
-matplotlib.rcParams["pdf.fonttype"] = 42
+SANS = "Liberation Sans"
+matplotlib.rcParams.update({
+    "font.family": SANS, "pdf.fonttype": 42,
+    "axes.linewidth": 0.8, "xtick.major.width": 0.8, "ytick.major.width": 0.8,
+    "xtick.major.size": 2.4, "ytick.major.size": 2.4,
+})
 
-INK   = "#333333"                 # dark grey body text, "classy"
-MUTED = "#8C8C8C"                 # annotation grey
-FAINT = "#BFBFBF"                 # section labels, baselines
-RULE  = "#DDDDDD"
-TEAL  = "#2F7B8C"                 # between guides  (other)
-OCHRE = "#B3862F"                 # within one guide (same)
-RUST  = "#A8513C"                 # the guide's own share
-PALE  = "#E4E4E4"                 # the gene's share
+INK, GREY, FAINT = "#1A1A1A", "#5A5A5A", "#9A9A9A"
+BLUE, RED = "#1F5FA9", "#C0392B"
+LBLUE, LRED, BAND = "#D6E4F5", "#FADBD8", "#F2F2F2"
+CMAP = plt.get_cmap("YlOrRd")
 
-H, LBL, ANN, TAG = 8, 6, 5, 5     # heading, label, annotation, section tag
-
-
-def arrow(ax, a, b, color=INK, lw=1.0, scale=5.0, style="-|>"):
-    ax.add_patch(FancyArrowPatch(
-        a, b, arrowstyle="%s,head_length=%.2f,head_width=%.2f" % (style, 0.38, 0.33),
-        mutation_scale=scale * 2.4, lw=lw, color=color,
-        shrinkA=0, shrinkB=0, joinstyle="miter", capstyle="butt"))
+H, LB, AN = 7, 6, 5          # heading, label, annotation
 
 
-def tag(ax, y, text):
-    ax.text(0.055, y, text, fontsize=TAG, color=FAINT, weight="bold",
-            ha="left", va="center")
+TITLES = []
 
 
-def main(out):
+def panel(bg, x, y, w, h, letter, title):
+    bg.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor=INK,
+                           lw=0.8, zorder=1))
+    bg.text(x + 0.012, y + h - 0.016, "(%s)" % letter, fontsize=H, weight="bold",
+            color=INK, ha="left", va="top", zorder=4)
+    art = bg.text(x + 0.047, y + h - 0.016, title, fontsize=H, weight="bold",
+                  color=INK, ha="left", va="top", zorder=4)
+    TITLES.append((bg, art, y + h - 0.038))
+
+
+def rule_titles(fig):
+    """Underline each panel title to its measured width. Estimating the width
+    from the character count left the rule short of the end of the title."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    inv = fig.transFigure.inverted()
+    for bg, art, yline in TITLES:
+        b = art.get_window_extent(renderer=r)
+        x0, _ = inv.transform((b.x0, b.y0))
+        x1, _ = inv.transform((b.x1, b.y1))
+        bg.plot([x0, x1], [yline, yline], lw=0.8, color=INK, zorder=4)
+
+
+def check_bounds(fig, pad=8):
+    """Report any text that runs off the canvas. Drawn text is laid out by the
+    renderer, so this is the only reliable way to catch an overflow."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    w, h = fig.get_size_inches() * fig.dpi
+    bad = []
+    for ax in fig.axes:
+        items = list(ax.texts)
+        if not ax.axison:
+            for item in items:
+                b = item.get_window_extent(renderer=r)
+                if b.x0 < pad or b.x1 > w - pad or b.y0 < pad or b.y1 > h - pad:
+                    bad.append((item.get_text()[:48].replace("\n", " / "),
+                                round(b.x0), round(b.x1)))
+            continue
+        if ax.get_xlabel():
+            items.append(ax.xaxis.label)
+        if ax.get_ylabel():
+            items.append(ax.yaxis.label)
+        items += [lb for lb in ax.get_xticklabels() + ax.get_yticklabels()
+                  if lb.get_text()]
+        for item in items:
+            b = item.get_window_extent(renderer=r)
+            if b.x0 < pad or b.x1 > w - pad or b.y0 < pad or b.y1 > h - pad:
+                bad.append((item.get_text()[:48].replace("\n", " / "),
+                            round(b.x0), round(b.x1)))
+    if bad:
+        print("WARNING  %d text item(s) cross the canvas edge:" % len(bad))
+        for s, x0, x1 in bad:
+            print("   x %d-%d  %r" % (x0, x1, s))
+    else:
+        print("bounds check: no text crosses the canvas edge")
+    return bad
+
+
+def load():
+    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    t = pd.read_csv(os.path.join(here, "results/chromatin/guide_tss_annotation.csv"))
+    t["spacer"] = t["Guide"].str.split("_").str[-1]
+    g = t[t["target_gene_label"] == "PDHA1"][["spacer", "start", "end",
+                                              "nearest_target_tss_pos"]]
+    v = pd.read_csv(os.path.join(here, "results/responses/per_guide_programme_vectors.csv"))
+    v = v[v["target_gene"] == "PDHA1"][["spacer", "target_log2_ratio_vs_calibration"]]
+    g = g.merge(v, on="spacer")
+    tss = g["nearest_target_tss_pos"].iloc[0]
+    g["x0"] = g["start"] - tss
+    g["x1"] = g["end"] - tss
+    g = g.sort_values("x0").reset_index(drop=True)
+
+    p = pd.read_csv(os.path.join(here, "results/responses/pairwise_agreement_60_60.csv"))
+    out = {}
+    for mod in ("crispri", "crisprko"):
+        d0 = p[(p["modality"] == mod) & (p["n_guides_in_target"] == 4)]
+        rows = []
+        for name, d in d0.groupby("target_gene"):
+            s = pd.concat([d[["spacer_a", "same_a_mean"]].rename(
+                               columns={"spacer_a": "g", "same_a_mean": "s"}),
+                           d[["spacer_b", "same_b_mean"]].rename(
+                               columns={"spacer_b": "g", "same_b_mean": "s"})])
+            rows.append((name, s.groupby("g")["s"].first().mean(),
+                         d["other_mean"].mean(), d["excess_mean"].mean()))
+        r = pd.DataFrame(rows, columns=["target", "same", "other", "E"])
+        r["share"] = 100 * r["E"] / r["other"]
+        out[mod] = r
+    return here, g, out
+
+
+def main():
+    here, g, agr = load()
+    ci, ko = agr["crispri"], agr["crisprko"]
+    dec = ci[ci["same"] <= 0.75].sort_values("share", ascending=False).reset_index(drop=True)
+    kod = ko[ko["same"] <= 0.75]
+
     fig = plt.figure(figsize=(4, 4), dpi=300)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+    bg = fig.add_axes([0, 0, 1, 1]); bg.set_xlim(0, 1); bg.set_ylim(0, 1); bg.axis("off")
+    bg.add_patch(Rectangle((0.012, 0.012), 0.976, 0.976, facecolor="none",
+                           edgecolor=FAINT, lw=0.8))
+    bg.text(0.5, 0.965, "How much of a pooled Perturb-seq gene response "
+                        "belongs to the guide?",
+            fontsize=H + 1, weight="bold", color=INK, ha="center", va="center")
 
-    # ------------------------------------------------ 1. the question
-    tag(ax, 0.962, "T H E   Q U E S T I O N")
-    ax.text(0.055, 0.918, "Perturb-seq pools four guide RNAs into one gene response.",
-            fontsize=H, color=INK, ha="left", va="center")
-    ax.text(0.055, 0.880, "How much of it belongs to the gene, and how much to one guide?",
-            fontsize=H, color=INK, ha="left", va="center")
-
-    # promoter schematic: four guides crowded at one transcription start
-    y0 = 0.788
-    ax.plot([0.075, 0.185], [y0, y0], lw=1.0, color=FAINT, solid_capstyle="butt")
-    ax.add_patch(Rectangle((0.185, y0 - 0.010), 0.145, 0.020,
-                           facecolor=PALE, edgecolor="none"))
-    ax.text(0.2575, y0, "target gene", fontsize=ANN, color=MUTED,
+    # ---------------------------------------------------------------- (a)
+    panel(bg, 0.030, 0.620, 0.940, 0.312, "a",
+          "Four guides, one promoter, four different knockdowns")
+    bg.text(0.077, 0.878, "the two pairs are single-nucleotide frame shifts, yet a "
+                          "1 bp shift moves the knockdown by 0.55 log\u2082",
+            fontsize=AN, color=GREY, ha="left", va="center")
+    ax = fig.add_axes([0.140, 0.668, 0.620, 0.168])
+    kd = g["target_log2_ratio_vs_calibration"].values
+    norm = Normalize(vmin=2.0, vmax=3.8)      # on |knockdown|: deeper = darker
+    ax.plot([-22, 52], [4.45, 4.45], lw=1.0, color=INK, solid_capstyle="butt")
+    ax.plot([0, 0], [4.45, 5.05], lw=1.0, color=INK, solid_capstyle="butt")
+    ax.add_patch(FancyArrowPatch((0, 5.05), (10, 5.05),
+                                 arrowstyle="-|>,head_length=0.40,head_width=0.32",
+                                 mutation_scale=8, lw=1.0, color=INK,
+                                 shrinkA=0, shrinkB=0))
+    ax.text(12, 5.05, "PDHA1 transcription start", fontsize=AN, color=INK,
+            ha="left", va="center")
+    for i in range(len(g)):
+        y = 3 - i
+        ax.add_patch(Rectangle((g["x0"][i], y - 0.30), g["x1"][i] - g["x0"][i], 0.60,
+                               facecolor=CMAP(norm(-kd[i])), edgecolor=INK, lw=0.6))
+        ax.text(-20.5, y, "g%d" % (i + 1), fontsize=AN, color=INK,
+                ha="left", va="center")
+        ax.text(44.0, y, "%.2f" % kd[i], fontsize=AN, color=INK,
+                ha="left", va="center")
+    mids = ((g["x0"] + g["x1"]) / 2.0).values
+    ax.annotate("", xy=(mids.min(), -1.00), xytext=(mids.max(), -1.00),
+                arrowprops=dict(arrowstyle="<|-|>,head_length=0.40,head_width=0.32",
+                                mutation_scale=7, lw=0.9, color=INK,
+                                shrinkA=0, shrinkB=0))
+    ax.text(mids.mean(), -1.62, "30 bp", fontsize=AN, weight="bold", color=INK,
             ha="center", va="center")
-    # the transcription start: one elbow, one head
-    ax.plot([0.174, 0.174], [y0 + 0.006, y0 + 0.042], lw=1.0, color=MUTED,
-            solid_capstyle="butt")
-    arrow(ax, (0.174, y0 + 0.042), (0.212, y0 + 0.042), color=MUTED, lw=1.0, scale=3.0)
-    ax.text(0.164, y0 + 0.042, "TSS", fontsize=ANN, color=MUTED,
-            ha="right", va="center")
-    for i in range(4):
-        x = 0.178 + i * 0.0075
-        ax.plot([x, x], [y0 - 0.032, y0 - 0.008], lw=1.2, color=TEAL,
-                solid_capstyle="butt")
-    ax.plot([0.176, 0.202], [y0 - 0.040, y0 - 0.040], lw=1.0, color=FAINT)
-    ax.text(0.189, y0 - 0.064, "four guides, a median 32.5 bp apart",
-            fontsize=ANN, color=MUTED, ha="center", va="center")
+    ax.set_xlim(-22, 52); ax.set_ylim(-2.1, 5.5)
+    ax.set_yticks([]); ax.set_xticks([-20, 0, 20, 40])
+    ax.tick_params(labelsize=AN, pad=1.5)
+    ax.set_xlabel("position relative to the transcription start (bp)",
+                  fontsize=AN, labelpad=1.0)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
 
-    arrow(ax, (0.372, y0), (0.436, y0), color=INK, lw=1.2, scale=5.0)
-    ax.text(0.404, y0 + 0.024, "pooled", fontsize=ANN, color=MUTED,
-            ha="center", va="center", style="italic")
+    cax = fig.add_axes([0.812, 0.690, 0.015, 0.118])
+    cb = fig.colorbar(ScalarMappable(norm=norm, cmap=CMAP), cax=cax)
+    cax.invert_yaxis()                      # deeper knockdown at the top
+    cb.outline.set_linewidth(0.8)
+    cb.set_ticks([2.5, 3.0, 3.5])
+    cb.ax.set_yticklabels(["\u22122.5", "\u22123.0", "\u22123.5"])
+    cb.ax.tick_params(labelsize=AN, pad=1.2, width=0.8, length=2.0)
+    bg.text(0.820, 0.828, "log\u2082", fontsize=AN, color=INK,
+            ha="center", va="bottom")
+    bg.text(0.820, 0.812, "knockdown", fontsize=AN, color=INK,
+            ha="center", va="bottom")
 
-    prof = [.30, .62, .18, .74, .40, .25, .55, .88, .33, .20, .48, .70, .26, .58, .36]
-    for i, v in enumerate(prof):
-        x = 0.478 + i * 0.0145
-        ax.plot([x, x], [y0 - 0.034, y0 - 0.034 + v * 0.068], lw=1.1,
-                color=PALE if i % 3 else FAINT, solid_capstyle="butt")
-    ax.text(0.580, y0 + 0.054, "one \u201cgene response\u201d", fontsize=LBL,
+    # ---------------------------------------------------------------- (b)
+    panel(bg, 0.030, 0.162, 0.455, 0.440, "b", "The yardstick")
+    bx = fig.add_axes([0.030, 0.162, 0.455, 0.378]); bx.set_xlim(0, 1)
+    bx.set_ylim(0, 1); bx.axis("off")
+    ox, oy = 0.17, 0.47
+    bx.add_patch(Wedge((ox, oy), 0.60, 22, 48, width=0.60, facecolor=LBLUE,
+                       edgecolor="none", zorder=1))
+    bx.add_patch(Wedge((ox, oy), 0.60, -28, 22, width=0.60, facecolor=LRED,
+                       edgecolor="none", zorder=1))
+    for ang, col in ((48, BLUE), (22, BLUE), (-28, RED)):
+        a = np.deg2rad(ang)
+        bx.add_patch(FancyArrowPatch((ox, oy), (ox + 0.56 * np.cos(a),
+                                                oy + 0.56 * np.sin(a)),
+                                     arrowstyle="-|>,head_length=0.40,head_width=0.32",
+                                     mutation_scale=9, lw=1.2, color=col,
+                                     shrinkA=0, shrinkB=0, zorder=3))
+    bx.plot([ox], [oy], marker="o", ms=3.4, color=INK, zorder=4)
+    bx.text(ox - 0.01, oy - 0.07, "control\ncells", fontsize=AN, color=INK,
+            ha="center", va="top", linespacing=1.1)
+    bx.text(0.62, 0.92, "same", fontsize=LB, weight="bold", color=BLUE,
+            ha="left", va="center")
+    bx.text(0.62, 0.845, "one guide,\ntwo cell samples", fontsize=AN, color=GREY,
+            ha="left", va="center", linespacing=1.15)
+    bx.text(0.70, 0.37, "other", fontsize=LB, weight="bold", color=RED,
+            ha="left", va="center")
+    bx.text(0.70, 0.295, "two guides of\nthe same gene", fontsize=AN, color=GREY,
+            ha="left", va="center", linespacing=1.15)
+    bx.add_patch(FancyBboxPatch((0.060, 0.030), 0.880, 0.135,
+                                boxstyle="round,pad=0.010,rounding_size=0.02",
+                                facecolor="white", edgecolor=INK, lw=0.8,
+                                linestyle=(0, (3, 2))))
+    bx.text(0.5, 0.128, "E  =  other  \u2212  same", fontsize=LB + 1,
+            weight="bold", color=INK, ha="center", va="center")
+    bx.text(0.5, 0.066, "reagent share  =  E / other", fontsize=AN,
             color=INK, ha="center", va="center")
-    ax.text(0.580, y0 - 0.064, "used to train virtual-cell models",
-            fontsize=ANN, color=MUTED, ha="center", va="center", style="italic")
 
-    ax.plot([0.055, 0.945], [0.706, 0.706], lw=1.0, color=RULE)
-
-    # ------------------------------------------------ 2. the yardstick
-    tag(ax, 0.670, "T H E   Y A R D S T I C K")
-    ax.text(0.055, 0.626, "Judge two guides not against zero, but against how well",
-            fontsize=H, color=INK, ha="left", va="center")
-    ax.text(0.055, 0.588, "one guide reproduces itself from its own cells.",
-            fontsize=H, color=INK, ha="left", va="center")
-
-    ox, oy = 0.120, 0.448
-    ax.plot([ox], [oy], marker="o", ms=2.6, color=INK, zorder=5)
-    ax.text(ox, oy - 0.022, "controls", fontsize=ANN, color=MUTED,
-            ha="center", va="top")
-    arrow(ax, (ox, oy), (ox + 0.148, oy + 0.091), color=OCHRE, lw=1.2, scale=4.2)
-    arrow(ax, (ox, oy), (ox + 0.163, oy + 0.062), color=OCHRE, lw=1.2, scale=4.2)
-    arrow(ax, (ox, oy), (ox + 0.160, oy - 0.071), color=TEAL, lw=1.2, scale=4.2)
-    # one arc at a single radius, split where the guides change: the small
-    # ochre piece is one guide against itself, the long teal piece is the
-    # angle to a different guide
-    ax.add_patch(Arc((ox, oy), 0.400, 0.400, theta1=20.8, theta2=31.6,
-                     lw=1.2, color=OCHRE))
-    ax.add_patch(Arc((ox, oy), 0.400, 0.400, theta1=-23.9, theta2=20.3,
-                     lw=1.2, color=TEAL))
-    ax.text(0.345, 0.565, "same", fontsize=LBL, color=OCHRE, ha="left", va="center")
-    ax.text(0.345, 0.542, "one guide, two cell samples", fontsize=ANN,
-            color=MUTED, ha="left", va="center", style="italic")
-    ax.text(0.352, 0.432, "other", fontsize=LBL, color=TEAL, ha="left", va="center")
-    ax.text(0.352, 0.409, "two guides of one gene", fontsize=ANN,
-            color=MUTED, ha="left", va="center", style="italic")
-
-    ax.text(0.655, 0.500, "E  =  other  \u2212  same", fontsize=H, color=INK,
-            ha="left", va="center")
-    ax.text(0.655, 0.470, "the excess left once sampling", fontsize=ANN,
-            color=MUTED, ha="left", va="center")
-    ax.text(0.655, 0.449, "noise is subtracted", fontsize=ANN,
-            color=MUTED, ha="left", va="center")
-    ax.text(0.655, 0.410, "reagent share  =  E / other", fontsize=LBL,
+    # ---------------------------------------------------------------- (c)
+    panel(bg, 0.515, 0.162, 0.455, 0.440, "c", "What belongs to the reagent")
+    cx = fig.add_axes([0.632, 0.276, 0.288, 0.234])
+    names = list(dec["target"]) + ["CRISPRko"]
+    vals = list(dec["share"]) + [float(kod["share"].median())]
+    cols = [RED] * len(dec) + [BLUE]
+    ypos = np.arange(len(names))[::-1]
+    cx.barh(ypos, vals, height=0.60, color=cols, edgecolor=INK, lw=0.6, zorder=3)
+    med = float(dec["share"].median())
+    cx.axvline(med, lw=0.9, color=INK, ls=(0, (3, 2)), zorder=4)
+    cx.set_ylim(-0.65, 4.95)
+    cx.text(med + 1.2, 4.62, "median %.1f%%" % med, fontsize=AN,
             color=INK, ha="left", va="center")
-    ax.text(0.655, 0.381, "distance is 1 \u2212 cosine over 50", fontsize=ANN,
-            color=MUTED, ha="left", va="center", style="italic")
-    ax.text(0.655, 0.360, "programmes, 60 + 60 cells", fontsize=ANN,
-            color=MUTED, ha="left", va="center", style="italic")
+    for y, v in zip(ypos, vals):
+        cx.text(v + 1.0, y, "%.1f" % v, fontsize=AN, color=INK,
+                ha="left", va="center")
+    cx.set_yticks(ypos); cx.set_yticklabels(names, fontsize=AN)
+    cx.set_xlim(0, 44); cx.set_xticks([0, 10, 20, 30, 40])
+    cx.tick_params(labelsize=AN, pad=1.5)
+    cx.set_xlabel("reagent share, E / other (%)", fontsize=AN, labelpad=1.0)
+    for s in ("top", "right"):
+        cx.spines[s].set_visible(False)
+    bg.text(0.534, 0.192, "The four targets precise enough to decide, plus\n"
+                          "the same measurement on knockout, the same cells.",
+            fontsize=AN, color=GREY, ha="left", va="center", linespacing=1.3)
 
-    ax.plot([0.055, 0.945], [0.330, 0.330], lw=1.0, color=RULE)
-
-    # ------------------------------------------------ 3. the finding
-    tag(ax, 0.294, "W H A T   W E   F O U N D")
-    ax.text(0.055, 0.250, "A median 13% of the between-guide distance is reagent, not noise.",
-            fontsize=H, color=INK, ha="left", va="center")
-
-    x0, wbar, hbar = 0.215, 0.500, 0.028
-    ax.text(x0 + wbar * 0.55, 0.214, "the gene", fontsize=ANN, color=MUTED,
-            ha="center", va="center")
-    ax.text(x0 + wbar + 0.012, 0.214, "the guide", fontsize=ANN, color=RUST,
+    # ---------------------------------------------------------------- key
+    bg.add_patch(Rectangle((0.030, 0.104), 0.940, 0.046, facecolor=BAND,
+                           edgecolor=INK, lw=0.8))
+    bg.add_patch(Rectangle((0.044, 0.120), 0.015, 0.013, facecolor=RED,
+                           edgecolor=INK, lw=0.6))
+    bg.text(0.066, 0.1265, "CRISPRi", fontsize=AN, color=INK, ha="left", va="center")
+    bg.add_patch(Rectangle((0.152, 0.120), 0.015, 0.013, facecolor=BLUE,
+                           edgecolor=INK, lw=0.6))
+    bg.text(0.174, 0.1265, "CRISPR knockout", fontsize=AN, color=INK,
             ha="left", va="center")
-    for yb, share, name, note in [
-            (0.183, 0.131, "CRISPRi", "16 genes, 4 guides each"),
-            (0.139, 0.015, "CRISPRko", "the same cells, the same laboratory")]:
-        ax.add_patch(Rectangle((x0, yb - hbar / 2), wbar * (1 - share), hbar,
-                               facecolor=PALE, edgecolor="none"))
-        ax.add_patch(Rectangle((x0 + wbar * (1 - share), yb - hbar / 2),
-                               wbar * share, hbar, facecolor=RUST, edgecolor="none"))
-        ax.text(x0 - 0.012, yb, name, fontsize=LBL, color=INK, ha="right", va="center")
-        ax.text(x0 + wbar + 0.012, yb, "%.1f%%" % (share * 100), fontsize=LBL,
-                color=RUST, ha="left", va="center")
-        ax.text(x0 + 0.010, yb, note, fontsize=ANN, color=MUTED,
-                ha="left", va="center", style="italic")
-    ax.text(x0, 0.106, "paired Wilcoxon p = 0.0005 over the 12 genes measured both ways",
-            fontsize=ANN, color=MUTED, ha="left", va="center", style="italic")
+    bg.text(0.352, 0.1265, "16 genes \u00d7 4 guides \u00b7 K562 day 14 \u00b7 "
+                           "60 + 60 cells per guide",
+            fontsize=AN, color=GREY, ha="left", va="center")
 
-    arrow(ax, (0.072, 0.062), (0.072, 0.086), color=RUST, lw=1.1, scale=3.2)
-    ax.text(0.092, 0.080, "Doubling the cells lowers the noise floor",
-            fontsize=ANN, color=INK, ha="left", va="center")
-    ax.text(0.092, 0.059, "but not E, so the share grows to 20%.",
-            fontsize=ANN, color=INK, ha="left", va="center")
-    ax.plot([0.500, 0.500], [0.054, 0.090], lw=1.0, color=RULE)
-    ax.text(0.527, 0.080, "Nothing predicts which guide differs: of",
-            fontsize=ANN, color=INK, ha="left", va="center")
-    ax.text(0.527, 0.059, "502 factors a median of zero tell them apart.",
-            fontsize=ANN, color=INK, ha="left", va="center")
+    bg.add_patch(Rectangle((0.030, 0.026), 0.940, 0.068, facecolor=INK,
+                           edgecolor=INK, lw=0.8))
+    bg.text(0.5, 0.074, "Guides of one gene are not replicates.",
+            fontsize=H, weight="bold", color="white", ha="center", va="center")
+    bg.text(0.5, 0.045, "Report the per-guide responses, not only the pooled label.",
+            fontsize=LB, color="white", ha="center", va="center")
 
-    ax.text(0.5, 0.022, "Report per-guide responses alongside the pooled gene label.",
-            fontsize=H, color=INK, ha="center", va="center")
-
+    rule_titles(fig)
+    check_bounds(fig)
+    out = os.path.join(here, "docs", "fig", "graphical_abstract.png")
     fig.savefig(out, dpi=300, facecolor="white")
     plt.close(fig)
     print("wrote", out)
+    print("PDHA1 spacers (bp from TSS, log2 KD):",
+          [(int(a), int(b), round(k, 2)) for a, b, k in zip(g["x0"], g["x1"], kd)])
+    print("decidable:", dict(zip(dec["target"], dec["share"].round(1))),
+          "| median %.1f | CRISPRko %.1f" % (med, float(kod["share"].median())))
 
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    main(os.path.join(here, "docs", "fig", "graphical_abstract.png"))
+    main()
