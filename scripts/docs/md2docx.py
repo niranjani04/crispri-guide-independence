@@ -21,7 +21,7 @@ NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
 STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr>
-<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/>
 </w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>
 <w:spacing w:after="120" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
@@ -29,29 +29,29 @@ STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:pPr><w:jc w:val="both"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:outlineLvl w:val="0"/><w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>
-<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="32"/></w:rPr></w:style>
+<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="34"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:outlineLvl w:val="1"/><w:spacing w:before="280" w:after="120"/>
 <w:keepNext/></w:pPr>
-<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="26"/></w:rPr></w:style>
+<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="28"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Byline"><w:name w:val="Byline"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="200"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="160"/><w:keepLines/></w:pPr>
-<w:rPr><w:i/><w:sz w:val="19"/></w:rPr></w:style>
+<w:rPr><w:i/><w:sz w:val="20"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Reference"><w:name w:val="Reference"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:ind w:left="340" w:hanging="340"/><w:spacing w:after="60"/></w:pPr>
-<w:rPr><w:sz w:val="20"/></w:rPr></w:style>
+<w:rPr><w:sz w:val="22"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Figure"><w:name w:val="Figure"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="center"/><w:spacing w:before="200" w:after="40"/><w:keepNext/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Cell"><w:name w:val="Cell"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:spacing w:before="40" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>
-<w:rPr><w:sz w:val="19"/></w:rPr></w:style>
+<w:rPr><w:sz w:val="20"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Gap"><w:name w:val="Gap"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:spacing w:after="0" w:line="120" w:lineRule="auto"/></w:pPr>
 <w:rPr><w:sz w:val="6"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/>
-<w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr><w:rPr><w:sz w:val="18"/>
+<w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr><w:rPr><w:sz w:val="20"/>
 <w:color w:val="666666"/></w:rPr></w:style>
 <w:style w:type="table" w:styleId="Grid"><w:name w:val="Table Grid"/></w:style>
 </w:styles>'''
@@ -148,7 +148,7 @@ class Doc:
             elif m.group(2) is not None:
                 out.append(self._xrefs(m.group(2), props + '<w:i/>', allow_objects))
             else:
-                out.append(self._run(m.group(3), props + '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="19"/>'))
+                out.append(self._run(m.group(3), props + '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/><w:sz w:val="20"/>'))
             pos = m.end()
         out.append(self._xrefs(text[pos:], props, allow_objects))
         return ''.join(out)
@@ -309,7 +309,7 @@ def convert(src, dst):
             '<w:pgSz w:w="11906" w:h="16838"/>'
             '<w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" '
             'w:header="709" w:footer="709" w:gutter="0"/>'
-            '<w:pgBorders w:offsetFrom="page">'
+            '<w:pgBorders w:offsetFrom="page" w:display="allPages" w:zOrder="front">'
             + border.replace('w:bottom', 'w:top')
             + border.replace('w:bottom', 'w:left')
             + border
