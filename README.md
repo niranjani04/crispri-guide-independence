@@ -23,35 +23,41 @@ expects.
 
 ## The other half of the project
 
-This project was done by two people, and the code sits in two repositories. Neither is a
-subset of the other, and a claim in the report may be checkable in one, the other, or both.
+This project was done by two people and the code sits in two repositories, this one and
+[`eizorerad/one-gene-four-guides`](https://github.com/eizorerad/one-gene-four-guides),
+maintained by L. Klarov with a pinned Pixi environment and a single reproduction command.
 
-| | This repository | [`eizorerad/one-gene-four-guides`](https://github.com/eizorerad/one-gene-four-guides) |
-|---|---|---|
-| Maintained by | N. Adikessavane | L. Klarov |
-| Build | `requirements.txt`, 132 pinned packages | pinned Pixi environment, one reproduction command |
-
-**Only here.** The guide-to-genome mapping and TSS annotation; extraction of DNase, ATAC,
-H3K4me3, H3K27ac and CTCF signal at every spacer; the within-gene permutation tests over
-nine chromatin and sequence features; the ENCODE-rE2G enhancer architecture of each target
-locus and its correlation with between-guide disagreement; the locus and promoter figures;
-and notebooks 10-13, which are the documentation for all of it.
-
-**Only there.** The agreement resampling at other cell budgets; the pooling comparison, in
-which three guides are combined to predict a held-out fourth; the capture-to-capture and
-control-pool robustness checks across the day-7, day-10 and A549 captures; and the
-cross-chemistry comparison against CRISPRko and the ECCITE-seq panel.
-
-**Where they overlap, they were run independently, which is the point.** Both repositories
-test CTCF context, and they do it from *different ENCODE K562 accessions* - compare
+**They overlap heavily, and that is deliberate rather than wasteful.** Knockdown
+heterogeneity, the private-response tests, the near-match off-target search, CTCF context
+and the agreement measurement itself were each built twice, independently, from separate
+code. Where the two arrive at the same number it is a replication rather than a
+restatement - and the places that matters most are the ones where the inputs differ too.
+Both repositories test CTCF context from *different ENCODE K562 accessions*: compare
 [`data/README.md`](data/README.md) here against `analysis/config/regulatory_k562_sources.json`
-there - so agreement between them is a replication rather than a restatement. The same holds
-for the enhancer result: measured here at the 60+60 budget it gives Spearman rho = 0.621 and
+there. The enhancer result is measured here at the 60+60 budget as Spearman rho = 0.621 and
 partial rho = 0.661, and recomputed against that repository's independently derived excess
-disagreement it gives 0.618 and 0.650. Neither pipeline was tuned for the other's numbers.
+disagreement gives 0.618 and 0.650, on a quantity neither pipeline was tuned for.
 
-The enhancer analysis has been offered upstream as a pull request to that repository, so
-that its own agreement estimates and this chromatin annotation can be run in one place.
+**Analyses only in this repository.** Transcription-factor occupancy at every spacer across
+502 ENCODE K562 ChIP-seq experiments ([`scripts/chromatin/04_tf_occupancy.py`](scripts/chromatin/04_tf_occupancy.py)),
+which is what establishes that a median of zero factors distinguish a gene's four guides;
+the cis-silencing curve for targets whose guides sit near a second promoter
+([`scripts/chromatin/05_cis_silencing_curve.py`](scripts/chromatin/05_cis_silencing_curve.py));
+the ENCODE-rE2G enhancer architecture of each locus and its correlation with between-guide
+disagreement; the full-transcriptome version of the agreement measurement
+([`scripts/responses/19_agreement_full_space.py`](scripts/responses/19_agreement_full_space.py));
+and the locus and promoter figures. Notebooks 10-13 and 01_11 are the documentation for all
+of it.
+
+**Analyses only in that repository.** The pooling comparison, in which three guides are
+combined to predict a held-out fourth (`checks/paired_changes.csv`); the dependence of the
+precision floor on which control cells are used (`checks/capture_controls.csv`); the day-7,
+day-10 and A549 time-course captures, which this repository does not hold at all; the
+simulation calibration of the agreement metric; and the Mixscale and external-dataset checks.
+
+The enhancer analysis here has been offered upstream as a pull request, so the guide
+mapping, TSS annotation, chromatin feature extraction and enhancer architecture will exist
+in both places once it is merged.
 
 ---
 
