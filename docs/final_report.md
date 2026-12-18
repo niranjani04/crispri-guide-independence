@@ -177,11 +177,11 @@ Primary screen (Zenodo 21282294), additional captures (Zenodo 20722064) and Jian
 
 ## Code availability
 
-https://github.com/niranjani04/crispri-perturbseq-chromatin
+**Chromatin annotation, within-gene feature tests, enhancer architecture and the notebooks** — https://github.com/niranjani04/crispri-guide-independence, with a pinned environment manifest and a download script for every input.
 
-The repository holds the frozen-representation export, the per-guide response and agreement pipelines, the chromatin feature extraction and the notebooks for the chromatin and CTCF analyses, with a pinned environment manifest. *Note for completeness: the guide-transfer and common-direction notebooks read precomputed run directories produced by a helper package that is not distributed with the repository, so those two steps cannot currently be re-executed from the deposited data alone, although their saved outputs were independently cross-checked to a maximum error of 3.8 × 10⁻¹⁵ over 896,000 comparisons.*
+**Pooling comparison, control-pool checks and the time-course captures**, maintained by L.K. — https://github.com/eizorerad/one-gene-four-guides, with a pinned Pixi environment and one reproduction command.
 
-The companion half of the project, including the pooling comparison, the capture-to-capture checks and the day-7, day-10 and A549 captures, is maintained separately by L.K. at https://github.com/eizorerad/one-gene-four-guides, with a pinned Pixi environment and a single reproduction command.
+Everything in the Results is reproducible from one of the two except the guide-transfer and common-direction steps, which read run directories written by a helper package neither repository distributes; their saved outputs were cross-checked to a maximum error of 3.8 × 10⁻¹⁵.
 
 ## References
 

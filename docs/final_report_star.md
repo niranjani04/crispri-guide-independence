@@ -129,7 +129,7 @@ The recommendation is therefore not to pick guides by genomic context, for which
 | Human genome GRCh38, Ensembl 113 | Ensembl | FASTA and GTF, release 113 |
 | MSigDB Hallmark gene sets | Liberzon et al. [8] | h.all.v2025.1.Hs.symbols.gmt |
 | **Software and algorithms** | | |
-| Analysis code for this study | This study | github.com/niranjani04/crispri-perturbseq-chromatin |
+| Analysis code for this study | This study | github.com/niranjani04/crispri-guide-independence |
 | Statistical pipeline, companion repository | This study | github.com/eizorerad/one-gene-four-guides |
 | Python 3.12.3 | — | `requirements.txt`, 132 pinned packages |
 | R 4.3.3, `Matrix` only | — | reads `.Rds` through stored attributes |
@@ -138,7 +138,7 @@ The recommendation is therefore not to pick guides by genomic context, for which
 
 **Lead contact.** Niranjani Adikessavane.
 
-**Data and code availability.** Analysis code is at https://github.com/niranjani04/crispri-perturbseq-chromatin, with a pinned environment manifest and a download script for every input; the statistical half is at https://github.com/eizorerad/one-gene-four-guides. Two steps cannot be re-run from the deposited data alone: the guide-transfer and common-direction notebooks read precomputed run directories written by an undistributed helper package, though their saved outputs were cross-checked to a maximum error of 3.8 × 10⁻¹⁵.
+**Data and code availability.** Chromatin annotation, within-gene feature tests, enhancer architecture and the notebooks: https://github.com/niranjani04/crispri-guide-independence, with a pinned manifest and a download script for every input. Pooling comparison, control-pool checks and time-course captures, maintained by L.K.: https://github.com/eizorerad/one-gene-four-guides, with a pinned Pixi environment. The guide-transfer and common-direction steps read run directories from a helper package neither repository distributes; their outputs were cross-checked to within 3.8 × 10⁻¹⁵.
 
 ### Method details
 
@@ -267,7 +267,7 @@ Primary screen (Zenodo 21282294), additional captures (Zenodo 20722064) and Jian
 
 ## Code availability
 
-https://github.com/niranjani04/crispri-perturbseq-chromatin
+https://github.com/niranjani04/crispri-guide-independence
 
 ## References
 
