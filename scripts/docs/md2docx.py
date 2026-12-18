@@ -225,6 +225,36 @@ class Doc:
               % (cx, cy, n, n, n, n, rid, cx, cy))
         self.para('Figure', dr)
 
+    def cover(self, relpath):
+        """A graphical abstract on its own page: centred, at the full text
+        width, with the page's spare height split above and below it."""
+        side = 16.0 * EMU_CM                      # the text width at 2.2 cm margins
+        spare_cm = (29.7 - 2 * 2.0 - 16.0 - 1.2) / 2.0   # page - margins - art - label
+        self.body.append('<w:p><w:pPr><w:pStyle w:val="Gap"/>'
+                         '<w:spacing w:before="0" w:after="0" w:line="%d" '
+                         'w:lineRule="exact"/></w:pPr></w:p>'
+                         % int(spare_cm * 567))
+        path = os.path.join(self.base, relpath)
+        pw, ph = png_size(path)
+        cx = int(side); cy = int(side * ph / float(pw))
+        rid, n = self.img_id(path)
+        dr = ('<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+              '<wp:extent cx="%d" cy="%d"/><wp:docPr id="%d" name="Graphical abstract"/>'
+              '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+              '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+              '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+              '<pic:nvPicPr><pic:cNvPr id="%d" name="image%d.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+              '<pic:blipFill><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+              '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
+              '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+              '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'
+              % (cx, cy, n, n, n, rid, cx, cy))
+        self.body.append('<w:p><w:pPr><w:pStyle w:val="Figure"/>'
+                         '<w:spacing w:before="0" w:after="160"/></w:pPr>%s</w:p>' % dr)
+        self.body.append('<w:p><w:pPr><w:pStyle w:val="Caption"/>'
+                         '<w:jc w:val="center"/></w:pPr>'
+                         '<w:r><w:rPr><w:i/></w:rPr><w:t>Graphical abstract</w:t></w:r></w:p>')
+
     def table(self, rows):
         ncol = max(len(r) for r in rows)
         # size the columns by their widest cell, so a long first column is not
@@ -296,9 +326,17 @@ def convert(src, dst):
             i += 1; continue
         if re.match(r'^-{3,}$', st):
             i += 1; continue          # the heading's own space-before is enough
-        m = re.match(r'^!\[[^\]]*\]\(([^)]+)\)$', st)
+        m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', st)
         if m:
-            d.image(m.group(1)); i += 1; continue
+            if m.group(1).strip().lower() == 'cover':
+                # a graphical abstract stands on its own page, before the title
+                d.cover(m.group(2))
+                d.body.append('<w:p><w:pPr><w:pStyle w:val="Gap"/>'
+                              '<w:spacing w:before="0" w:after="0"/></w:pPr>'
+                              '<w:r><w:br w:type="page"/></w:r></w:p>')
+            else:
+                d.image(m.group(2))
+            i += 1; continue
         if st.startswith('|'):
             rows = []
             while i < len(md) and md[i].strip().startswith('|'):
