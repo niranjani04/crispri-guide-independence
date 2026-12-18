@@ -223,12 +223,26 @@ class Doc:
 
     def table(self, rows):
         ncol = max(len(r) for r in rows)
-        w = 9000 // ncol
-        out = ['<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/><w:tblW w:w="9000" w:type="dxa"/>'
-               '<w:jc w:val="center"/><w:tblBorders>'
+        # size the columns by their widest cell, so a long first column is not
+        # wrapped mid-phrase while the others sit half empty
+        TOTAL = 9412          # the full text width at 2.2 cm side margins
+        PAD = 220             # the cell's own left and right padding, in twips
+        CH = 92               # mean glyph advance at 10 pt Times, in twips
+        want = []
+        for ci in range(ncol):
+            longest = max(len(re.sub(r'[*`\[\]]|\(https?://[^)]*\)', '', r[ci]))
+                          for r in rows if ci < len(r))
+            want.append(CH * max(longest, 6) + PAD)
+        lo, hi = 0.14 * TOTAL, 0.60 * TOTAL
+        ws = [min(max(TOTAL * x / float(sum(want)), lo), hi) for x in want]
+        ws = [int(round(TOTAL * x / sum(ws))) for x in ws]
+        ws[-1] = TOTAL - sum(ws[:-1])
+        out = ['<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/><w:tblW w:w="%d" w:type="dxa"/>' % TOTAL,
+               '<w:jc w:val="center"/><w:tblLayout w:type="fixed"/><w:tblBorders>'
                '<w:top w:val="single" w:sz="6" w:color="888888"/>'
                '<w:bottom w:val="single" w:sz="6" w:color="888888"/>'
-               '<w:insideH w:val="single" w:sz="2" w:color="CCCCCC"/></w:tblBorders></w:tblPr>']
+               '<w:insideH w:val="single" w:sz="2" w:color="CCCCCC"/></w:tblBorders></w:tblPr>'
+               + '<w:tblGrid>' + ''.join('<w:gridCol w:w="%d"/>' % x for x in ws) + '</w:tblGrid>']
         for ri, row in enumerate(rows):
             trpr = '<w:trPr><w:tblHeader/></w:trPr>' if ri == 0 else ''
             out.append('<w:tr>%s' % trpr)
@@ -239,7 +253,7 @@ class Doc:
                 props = '<w:b/>' if ri == 0 else ''
                 out.append('<w:tc><w:tcPr><w:tcW w:w="%d" w:type="dxa"/>%s<w:vAlign w:val="center"/></w:tcPr>'
                            '<w:p><w:pPr><w:pStyle w:val="Cell"/><w:jc w:val="%s"/></w:pPr>%s</w:p></w:tc>'
-                           % (w, shd, jc, self.inline(cell, props)))
+                           % (ws[ci], shd, jc, self.inline(cell, props)))
             out.append('</w:tr>')
         out.append('</w:tbl>')
         self.body.append(''.join(out))
