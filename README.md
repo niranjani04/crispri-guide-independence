@@ -5,8 +5,6 @@ guide RNA?**
 
 Niranjani Adikessavane and Leonid Klarov · CBIO7102, Molecular Biology · MBZUAI, Abu Dhabi
 
-[Final report (11 pages)](docs/final_report.pdf) ·
-[STAR Methods version (16 pages)](docs/final_report_star.pdf) ·
 [Mid-semester report](docs/midsem_report.pdf) ·
 [Companion repository](https://github.com/eizorerad/one-gene-four-guides)
 
