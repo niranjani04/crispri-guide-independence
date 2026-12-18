@@ -181,7 +181,7 @@ https://github.com/niranjani04/crispri-perturbseq-chromatin
 
 The repository holds the frozen-representation export, the per-guide response and agreement pipelines, the chromatin feature extraction and the notebooks for the chromatin and CTCF analyses, with a pinned environment manifest. *Note for completeness: the guide-transfer and common-direction notebooks read precomputed run directories produced by a helper package that is not distributed with the repository, so those two steps cannot currently be re-executed from the deposited data alone, although their saved outputs were independently cross-checked to a maximum error of 3.8 × 10⁻¹⁵ over 896,000 comparisons.*
 
-The statistical half of the project, including the agreement resampling, the pooling comparison and the capture-to-capture checks, is maintained separately by L.K. at https://github.com/eizorerad/one-gene-four-guides, with a pinned Pixi environment and a single reproduction command.
+The companion half of the project, including the pooling comparison, the capture-to-capture checks and the day-7, day-10 and A549 captures, is maintained separately by L.K. at https://github.com/eizorerad/one-gene-four-guides, with a pinned Pixi environment and a single reproduction command.
 
 ## References
 
