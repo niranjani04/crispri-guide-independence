@@ -1,5 +1,22 @@
 # Reagent independence and chromatin context in a four-guide CRISPRi Perturb-seq panel
 
+**How much of a CRISPRi Perturb-seq gene response belongs to the gene, and how much to the
+guide RNA?**
+
+Niranjani Adikessavane and Leonid Klarov · CBIO7102, Molecular Biology · MBZUAI, Abu Dhabi
+
+[Final report (11 pages)](docs/final_report.pdf) ·
+[STAR Methods version (16 pages)](docs/final_report_star.pdf) ·
+[Mid-semester report](docs/midsem_report.pdf) ·
+[Companion repository](https://github.com/eizorerad/one-gene-four-guides)
+
+This repository holds the chromatin half of a two-part project: guide mapping, chromatin and
+transcription-factor annotation at every spacer, the within-gene feature tests, and the
+enhancer architecture of each target locus. The statistical half — the pooling comparison,
+the control-pool checks and the time-course captures — is maintained by L.K. in the
+companion repository, and
+[the section below](#the-other-half-of-the-project) says precisely which results live where.
+
 K562 Perturb-seq, day 14, CRISPRi and CRISPRko. The question this repository follows from
 end to end:
 
@@ -18,6 +35,20 @@ supported, or suggestive, is in
 [`data/README.md`](data/README.md) lists every source with its accession, and
 [`scripts/fetch_data.sh`](scripts/fetch_data.sh) downloads them into the layout the code
 expects.
+
+## Check it without downloading anything
+
+Every headline number in the report is re-derived from the committed tables rather than
+restated, so the central claims can be checked in seconds on a clean clone:
+
+| Command | What it does |
+| --- | --- |
+| `envs/chromatin-venv/bin/python scripts/check_reproducibility.py` | Recomputes all 43 headline numbers from `results/` and reports any that moved |
+| `envs/chromatin-venv/bin/python scripts/docs/wordcount.py docs/final_report.md` | Counts the report under the assignment's rule |
+
+Both run on the committed tables alone — no network, no 40 GB download. They also run
+automatically before every push, from [`.githooks/pre-push`](.githooks/pre-push), which
+blocks a push whose numbers no longer reproduce.
 
 ---
 
