@@ -24,7 +24,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Rectangle, Wedge, FancyBboxPatch
-from matplotlib.colors import Normalize
+from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.cm import ScalarMappable
 
 SANS = "Liberation Sans"
@@ -37,7 +37,10 @@ matplotlib.rcParams.update({
 INK, GREY, FAINT = "#1A1A1A", "#5A5A5A", "#9A9A9A"
 BLUE, RED = "#1F5FA9", "#C0392B"
 LBLUE, LRED, BAND = "#D6E4F5", "#FADBD8", "#F2F2F2"
-CMAP = plt.get_cmap("YlOrRd")
+WSAME, WOTHER = "#ECECEC", "#C4C4C4"   # the two wedges of (b)
+# Red and blue are reserved for CRISPRi and CRISPR knockout. Knockdown in
+# (a) is a quantity, not a category, so it gets a neutral ramp.
+CMAP = LinearSegmentedColormap.from_list("kd", ["#F5F5F5", "#9A9A9A", "#262626"])
 
 H, LB, AN = 7, 6, 5          # heading, label, annotation
 
@@ -207,11 +210,11 @@ def main():
     bx = fig.add_axes([0.030, 0.162, 0.455, 0.378]); bx.set_xlim(0, 1)
     bx.set_ylim(0, 1); bx.axis("off")
     ox, oy = 0.17, 0.47
-    bx.add_patch(Wedge((ox, oy), 0.60, 22, 48, width=0.60, facecolor=LBLUE,
+    bx.add_patch(Wedge((ox, oy), 0.60, 22, 48, width=0.60, facecolor=WSAME,
                        edgecolor="none", zorder=1))
-    bx.add_patch(Wedge((ox, oy), 0.60, -28, 22, width=0.60, facecolor=LRED,
+    bx.add_patch(Wedge((ox, oy), 0.60, -28, 22, width=0.60, facecolor=WOTHER,
                        edgecolor="none", zorder=1))
-    for ang, col in ((48, BLUE), (22, BLUE), (-28, RED)):
+    for ang, col in ((48, INK), (22, INK), (-28, INK)):
         a = np.deg2rad(ang)
         bx.add_patch(FancyArrowPatch((ox, oy), (ox + 0.56 * np.cos(a),
                                                 oy + 0.56 * np.sin(a)),
@@ -221,14 +224,13 @@ def main():
     bx.plot([ox], [oy], marker="o", ms=3.4, color=INK, zorder=4)
     bx.text(ox - 0.01, oy - 0.07, "control\ncells", fontsize=AN, color=INK,
             ha="center", va="top", linespacing=1.1)
-    bx.text(0.62, 0.92, "same", fontsize=LB, weight="bold", color=BLUE,
-            ha="left", va="center")
-    bx.text(0.62, 0.845, "one guide,\ntwo cell samples", fontsize=AN, color=GREY,
-            ha="left", va="center", linespacing=1.15)
-    bx.text(0.70, 0.37, "other", fontsize=LB, weight="bold", color=RED,
-            ha="left", va="center")
-    bx.text(0.70, 0.295, "two guides of\nthe same gene", fontsize=AN, color=GREY,
-            ha="left", va="center", linespacing=1.15)
+    for x, y, word, gloss in (
+            (0.620, 0.92, "same", "one guide,\ntwo cell samples"),
+            (0.700, 0.37, "other", "two guides of\nthe same gene")):
+        bx.text(x, y, word, fontsize=LB, weight="bold", color=INK,
+                ha="left", va="center")
+        bx.text(x, y - 0.075, gloss, fontsize=AN, color=GREY,
+                ha="left", va="center", linespacing=1.15)
     bx.add_patch(FancyBboxPatch((0.060, 0.030), 0.880, 0.135,
                                 boxstyle="round,pad=0.010,rounding_size=0.02",
                                 facecolor="white", edgecolor=INK, lw=0.8,
