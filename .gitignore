@@ -39,8 +39,17 @@ Thumbs.db
 /docs/ctcf_presenter_notes.md
 /docs/panel_presentation_guideline.md
 
-# Reports, decks and talk material: kept on the cluster, not published
+# Reports, decks, talk material and report figures: kept on the cluster, not
+# published. The figures are only meaningful beside the report that cites them.
 /docs/final_report*
+/docs/fig/
 /docs/*.pptx
 /docs/GUIDES_prefinal*
 /docs/five_minute_talk*
+
+# Run markers and superseded first-run logs
+*.done
+*_run[0-9].txt
+
+# Second renderings of notebooks that GitHub renders from the .ipynb itself
+/notebooks/*.html

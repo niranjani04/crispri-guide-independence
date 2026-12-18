@@ -219,9 +219,15 @@ attributes rather than through Seurat, so neither Seurat nor SeuratObject is req
 The per-gene-set *summaries* those four feed (`programme_info_own_*.csv`, the agreement
 tables) are committed, so the altsets conclusion is readable without them.
 
-**Second renderings of material already here:** the HTML exports of notebooks 01-09 (GitHub
+**Second renderings of material already here:** the HTML exports of the notebooks (GitHub
 renders `.ipynb` natively) and `notebooks/eng/_translation/*.md`, which repeat the markdown
 cells of those same notebooks as standalone prose.
+
+**Course material and report drafts:** the slide decks, the speaker notes and the working
+drafts of the final report. `docs/` holds the mid-semester report and two notebook
+renderings that the notebooks link to; the figure files that the final report composes are
+not here either, since they are only meaningful beside the text that cites them. The final
+report will be added as a single PDF.
 
 **Build artefacts:** `__pycache__/`, the 1.3 GB `envs/chromatin-venv/`, and a partial
 download (`ENCFF336UPT.bigWig.part`).

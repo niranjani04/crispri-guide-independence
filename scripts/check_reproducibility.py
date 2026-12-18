@@ -2,7 +2,7 @@
 """Re-derive every headline number in the report from the committed tables.
 
 Nothing here restates a number: each check recomputes its value from the CSVs in
-``results/`` and compares it against what ``docs/final_report.md`` claims. A
+``results/`` and compares it against the value the report claims. A
 failure means either a table changed or the report is wrong, and the message
 says which number moved and by how much.
 
@@ -227,4 +227,4 @@ if FAIL:
         print(f"  FAIL  {line}")
     print("\nA failure means a table changed or the report is wrong. Fix one of them.")
     sys.exit(1)
-print("\nEvery headline number in docs/final_report.md re-derives from the committed tables.")
+print("\nEvery headline number in the report re-derives from the committed tables.")

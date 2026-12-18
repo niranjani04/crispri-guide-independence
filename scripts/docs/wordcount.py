@@ -6,7 +6,7 @@ Excluded: headings, figure and table captions, table rows, image lines, and the
 References, Use of AI tools, Data availability, Code availability and Author
 Contributions sections. Everything else counts.
 
-    envs/chromatin-venv/bin/python scripts/docs/wordcount.py docs/final_report.md
+    envs/chromatin-venv/bin/python scripts/docs/wordcount.py <report>.md
 """
 
 import io
