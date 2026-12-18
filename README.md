@@ -21,6 +21,40 @@ expects.
 
 ---
 
+## The other half of the project
+
+This project was done by two people, and the code sits in two repositories. Neither is a
+subset of the other, and a claim in the report may be checkable in one, the other, or both.
+
+| | This repository | [`eizorerad/one-gene-four-guides`](https://github.com/eizorerad/one-gene-four-guides) |
+|---|---|---|
+| Maintained by | N. Adikessavane | L. Klarov |
+| Build | `requirements.txt`, 132 pinned packages | pinned Pixi environment, one reproduction command |
+
+**Only here.** The guide-to-genome mapping and TSS annotation; extraction of DNase, ATAC,
+H3K4me3, H3K27ac and CTCF signal at every spacer; the within-gene permutation tests over
+nine chromatin and sequence features; the ENCODE-rE2G enhancer architecture of each target
+locus and its correlation with between-guide disagreement; the locus and promoter figures;
+and notebooks 10-13, which are the documentation for all of it.
+
+**Only there.** The agreement resampling at other cell budgets; the pooling comparison, in
+which three guides are combined to predict a held-out fourth; the capture-to-capture and
+control-pool robustness checks across the day-7, day-10 and A549 captures; and the
+cross-chemistry comparison against CRISPRko and the ECCITE-seq panel.
+
+**Where they overlap, they were run independently, which is the point.** Both repositories
+test CTCF context, and they do it from *different ENCODE K562 accessions* - compare
+[`data/README.md`](data/README.md) here against `analysis/config/regulatory_k562_sources.json`
+there - so agreement between them is a replication rather than a restatement. The same holds
+for the enhancer result: measured here at the 60+60 budget it gives Spearman rho = 0.621 and
+partial rho = 0.661, and recomputed against that repository's independently derived excess
+disagreement it gives 0.618 and 0.650. Neither pipeline was tuned for the other's numbers.
+
+The enhancer analysis has been offered upstream as a pull request to that repository, so
+that its own agreement estimates and this chromatin annotation can be run in one place.
+
+---
+
 ## The enquiry, in order
 
 Each stage lists the code that produces it and the results it writes. Notebooks render

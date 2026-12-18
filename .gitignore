@@ -32,3 +32,9 @@ Thumbs.db
 
 # Staging directory for file transfers off the cluster (duplicates results/)
 /share/
+
+# Working notes and speaking notes: kept locally, not part of the published record
+/CLAUDE.md
+/docs/talk_notes_slides_1_4.md
+/docs/ctcf_presenter_notes.md
+/docs/panel_presentation_guideline.md
