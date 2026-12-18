@@ -28,14 +28,16 @@ STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:style w:type="paragraph" w:styleId="Body"><w:name w:val="Body Text"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="both"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>
-<w:pPr><w:outlineLvl w:val="0"/><w:spacing w:before="0" w:after="200"/></w:pPr>
+<w:pPr><w:outlineLvl w:val="0"/><w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>
 <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="32"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:outlineLvl w:val="1"/><w:spacing w:before="280" w:after="120"/>
 <w:keepNext/></w:pPr>
 <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="26"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Byline"><w:name w:val="Byline"/><w:basedOn w:val="Normal"/>
+<w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="200"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/>
-<w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="240"/><w:keepLines/></w:pPr>
+<w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="160"/><w:keepLines/></w:pPr>
 <w:rPr><w:i/><w:sz w:val="19"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Reference"><w:name w:val="Reference"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:ind w:left="340" w:hanging="340"/><w:spacing w:after="60"/></w:pPr>
@@ -48,9 +50,6 @@ STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:style w:type="paragraph" w:styleId="Gap"><w:name w:val="Gap"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:spacing w:after="0" w:line="120" w:lineRule="auto"/></w:pPr>
 <w:rPr><w:sz w:val="6"/></w:rPr></w:style>
-<w:style w:type="paragraph" w:styleId="Rule"><w:name w:val="Rule"/><w:basedOn w:val="Normal"/>
-<w:pPr>
-<w:spacing w:before="160" w:after="160"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr><w:rPr><w:sz w:val="18"/>
 <w:color w:val="666666"/></w:rPr></w:style>
@@ -256,6 +255,7 @@ def convert(src, dst):
     md = io.open(src, encoding='utf-8').read().split('\n')
     d = Doc(base)
     in_refs = False
+    front = True          # before the first level-2 heading: title and byline
     i = 0
     while i < len(md):
         ln = md[i].rstrip()
@@ -266,6 +266,8 @@ def convert(src, dst):
             lvl = len(st) - len(st.lstrip('#'))
             title = st.lstrip('#').strip()
             in_refs = title.lower().startswith('references')
+            if lvl > 1:
+                front = False
             style = 'Heading1' if lvl == 1 else 'Heading2'
             anchor = ''
             low = title.lower()
@@ -275,7 +277,7 @@ def convert(src, dst):
                           % (style, anchor, d._run(title)))
             i += 1; continue
         if re.match(r'^-{3,}$', st):
-            d.para('Rule', ''); i += 1; continue
+            i += 1; continue          # the heading's own space-before is enough
         m = re.match(r'^!\[[^\]]*\]\(([^)]+)\)$', st)
         if m:
             d.image(m.group(1)); i += 1; continue
@@ -299,13 +301,20 @@ def convert(src, dst):
                 d.body.append('<w:p><w:pPr><w:pStyle w:val="Reference"/></w:pPr>%s%s</w:p>'
                               % (d.bookmark('ref%s' % rm.group(1)), d.inline(st, allow_objects=False)))
                 i += 1; continue
-        d.para('Body', d.inline(st))
+        d.para('Byline' if front else 'Body', d.inline(st))
         i += 1
 
+    border = '<w:bottom w:val="single" w:sz="6" w:space="24" w:color="777777"/>'
     sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
             '<w:pgSz w:w="11906" w:h="16838"/>'
             '<w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" '
-            'w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
+            'w:header="709" w:footer="709" w:gutter="0"/>'
+            '<w:pgBorders w:offsetFrom="page">'
+            + border.replace('w:bottom', 'w:top')
+            + border.replace('w:bottom', 'w:left')
+            + border
+            + border.replace('w:bottom', 'w:right')
+            + '</w:pgBorders></w:sectPr>')
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
                 '<w:document %s><w:body>%s%s</w:body></w:document>'
                 % (NS, ''.join(d.body), sect))
