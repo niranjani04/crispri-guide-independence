@@ -1,6 +1,8 @@
 * text=auto eol=lf
 
 *.ipynb linguist-documentation
+# nbconvert renderings of the notebooks beside them, not hand-written source
+*.html linguist-generated=true
 *.Rds  binary
 *.gz   binary
 *.bin  binary
