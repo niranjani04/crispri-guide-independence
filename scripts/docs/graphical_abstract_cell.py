@@ -243,7 +243,6 @@ def main():
             ls=(0, (2.5, 2)), zorder=6)
     ax.text(sx(med), 0.500, "median %.1f%%" % med, fontsize=AN, color=ACCENT,
             fontfamily=MED, ha="center", va="bottom")
-    ax.text(SX1, 0.272, "30%", fontsize=AN, color=FAINT, ha="right", va="top")
     ax.text(0.520, 0.205, "Teal, the four CRISPRi targets precise enough to",
             fontsize=AN, color=GREY, ha="left", va="center")
     ax.text(0.520, 0.186, "decide; grey, the knockout median over its own four.",

@@ -154,7 +154,7 @@ def main():
     panel(bg, 0.030, 0.620, 0.940, 0.312, "a",
           "Four guides, one promoter, four different knockdowns")
     bg.text(0.077, 0.878, "the two pairs are single-nucleotide frame shifts, yet a "
-                          "1 bp shift moves the knockdown by 0.55 log\u2082",
+                          "1 bp shift moves the knockdown by up to 0.55 log\u2082",
             fontsize=AN, color=GREY, ha="left", va="center")
     ax = fig.add_axes([0.140, 0.668, 0.620, 0.168])
     kd = g["target_log2_ratio_vs_calibration"].values
