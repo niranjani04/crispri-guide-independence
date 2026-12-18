@@ -38,3 +38,9 @@ Thumbs.db
 /docs/talk_notes_slides_1_4.md
 /docs/ctcf_presenter_notes.md
 /docs/panel_presentation_guideline.md
+
+# Reports, decks and talk material: kept on the cluster, not published
+/docs/final_report*
+/docs/*.pptx
+/docs/GUIDES_prefinal*
+/docs/five_minute_talk*

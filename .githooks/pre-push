@@ -18,7 +18,10 @@ fi
 echo "pre-push: $(echo "$out" | grep -o '^[0-9]* checks passed.*')"
 
 for f in docs/final_report.md docs/final_report_star.md; do
-    [ -f "$root/$f" ] || continue
+    if [ ! -f "$root/$f" ]; then
+        echo "pre-push: $f not in the tree, word limit not checked"
+        continue
+    fi
     n="$("$py" "$root/scripts/docs/wordcount.py" "$root/$f" | cut -f1)"
     if [ "$n" -gt 3000 ]; then
         echo "pre-push: BLOCKED. $f is $n words, over the 3,000 limit."

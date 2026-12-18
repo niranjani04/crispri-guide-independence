@@ -39,14 +39,14 @@ expects.
 Every headline number in the report is re-derived from the committed tables rather than
 restated, so the central claims can be checked in seconds on a clean clone:
 
-| Command | What it does |
-| --- | --- |
-| `envs/chromatin-venv/bin/python scripts/check_reproducibility.py` | Recomputes all 43 headline numbers from `results/` and reports any that moved |
-| `envs/chromatin-venv/bin/python scripts/docs/wordcount.py docs/final_report.md` | Counts the report under the assignment's rule |
+```
+envs/chromatin-venv/bin/python scripts/check_reproducibility.py
+```
 
-Both run on the committed tables alone — no network, no 40 GB download. They also run
-automatically before every push, from [`.githooks/pre-push`](.githooks/pre-push), which
-blocks a push whose numbers no longer reproduce.
+It recomputes all 43 of them from `results/` and names any that moved, using the committed
+tables alone — no network, no 40 GB download. It also runs automatically before every push,
+from [`.githooks/pre-push`](.githooks/pre-push), which blocks a push whose numbers no longer
+reproduce.
 
 ---
 
