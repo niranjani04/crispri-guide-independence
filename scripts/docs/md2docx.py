@@ -155,6 +155,7 @@ class Doc:
 
     def _xrefs(self, text, props, allow_objects):
         pats = [
+            ('mdlink', r'\[([^\]\n]+)\]\((https?://[^)\s]+)\)'),
             ('cite', r'\[(\d+(?:,\s*\d+)*)\]'),
             ('doi', r'doi:(10\.\S+?)(?=[\s,;)]|$)'),
             ('url', r'https?://[^\s,;)\]]+'),
@@ -170,7 +171,10 @@ class Doc:
             out.append(self._run(text[pos:m.start()], props))
             kind = m.lastgroup
             whole = m.group(0)
-            if kind == 'cite':
+            if kind == 'mdlink':
+                out.append(self._xlink(m.group(m.lastindex + 1),
+                                       m.group(m.lastindex + 2), props))
+            elif kind == 'cite':
                 out.append(self._run('[', props))
                 nums = [n.strip() for n in m.group(m.lastindex + 1).split(',')]
                 for i, n in enumerate(nums):
