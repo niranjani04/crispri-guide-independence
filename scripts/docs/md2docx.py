@@ -35,7 +35,7 @@ STYLES = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:keepNext/></w:pPr>
 <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="28"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Byline"><w:name w:val="Byline"/><w:basedOn w:val="Normal"/>
-<w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="200"/></w:pPr></w:style>
+<w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="200"/></w:pPr><w:rPr><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/>
 <w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="160"/><w:keepLines/></w:pPr>
 <w:rPr><w:i/><w:sz w:val="20"/></w:rPr></w:style>
@@ -307,7 +307,7 @@ def convert(src, dst):
     border = '<w:bottom w:val="single" w:sz="6" w:space="24" w:color="777777"/>'
     sect = ('<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
             '<w:pgSz w:w="11906" w:h="16838"/>'
-            '<w:pgMar w:top="1134" w:right="1418" w:bottom="1134" w:left="1418" '
+            '<w:pgMar w:top="1134" w:right="1247" w:bottom="1134" w:left="1247" '
             'w:header="709" w:footer="709" w:gutter="0"/>'
             '<w:pgBorders w:offsetFrom="page" w:display="allPages" w:zOrder="front">'
             + border.replace('w:bottom', 'w:top')
